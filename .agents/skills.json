@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "path": "skills",
+      "exclude": ["_plugins"]
+    },
+    {
+      "path": "skills/_plugins/dimensional-analysis/skills"
+    },
+    {
+      "path": "skills/_plugins/regression-hunt/skills"
+    },
+    {
+      "path": "skills/_plugins/patching-bugs/skills"
+    }
+  ]
+}
