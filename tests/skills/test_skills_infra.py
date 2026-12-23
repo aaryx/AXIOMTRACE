@@ -14,10 +14,10 @@ TOOLS_DIR = Path(__file__).resolve().parents[2] / "tools" / "skills"
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
-from _common import compute_skill_manifest
-from inventory_skills import build_inventory
-from sync_skills import MANAGED_MARKER, sync_to_target
-from verify_skills import validate_workspace
+from _common import compute_skill_manifest  # noqa: E402
+from inventory_skills import build_inventory  # noqa: E402
+from sync_skills import MANAGED_MARKER, sync_to_target  # noqa: E402
+from verify_skills import validate_workspace  # noqa: E402
 
 
 def _create_workspace(tmp: Path, skill_name: str = "demo-skill", with_lock: bool = True) -> Path:
@@ -59,7 +59,9 @@ class SkillInfrastructureTests(unittest.TestCase):
     def test_malformed_skill_md(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = _create_workspace(Path(td), with_lock=False)
-            (root / "skills" / "demo-skill" / "SKILL.md").write_text("# No frontmatter\n", encoding="utf-8")
+            (root / "skills" / "demo-skill" / "SKILL.md").write_text(
+                "# No frontmatter\n", encoding="utf-8"
+            )
             rep = validate_workspace(root, require_lockfile=False)
             self.assertFalse(rep.ok)
             self.assertTrue(any("Malformed SKILL.md" in e for e in rep.errors))
@@ -84,7 +86,9 @@ class SkillInfrastructureTests(unittest.TestCase):
             )
             rep = validate_workspace(root, require_lockfile=False)
             self.assertFalse(rep.ok)
-            self.assertTrue(any("Unsupported frontmatter field: 'rogue_field'" in e for e in rep.errors))
+            self.assertTrue(
+                any("Unsupported frontmatter field: 'rogue_field'" in e for e in rep.errors)
+            )
 
     def test_duplicate_skill_names(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -138,7 +142,9 @@ class SkillInfrastructureTests(unittest.TestCase):
             )
             rep = validate_workspace(root, require_lockfile=False)
             self.assertFalse(rep.ok)
-            self.assertTrue(any("Unsafe or invalid skills.json entry path" in e for e in rep.errors))
+            self.assertTrue(
+                any("Unsafe or invalid skills.json entry path" in e for e in rep.errors)
+            )
             self.assertTrue(any("Unsafe relative link" in e for e in rep.errors))
 
     def test_conflicting_destination_blocks_sync(self) -> None:
@@ -195,7 +201,9 @@ class SkillInfrastructureTests(unittest.TestCase):
                     )
                     created_link = proc.returncode == 0
 
-            self.assertTrue(created_link, "Failed to create symlink or Windows junction in test temp dir")
+            self.assertTrue(
+                created_link, "Failed to create symlink or Windows junction in test temp dir"
+            )
             rep = validate_workspace(root, require_lockfile=False)
             self.assertFalse(rep.ok)
             self.assertTrue(any("Unsafe symlink/junction" in e for e in rep.errors), rep.errors)

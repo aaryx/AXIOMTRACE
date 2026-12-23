@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from _common import compute_skill_manifest, discover_skills_from_config, parse_skill_markdown
@@ -40,50 +40,206 @@ UPSTREAM_SOURCES = {
 
 TOB_SKILLS = {
     "trailmark": ("C. Program Analysis", "plugins/trailmark/skills/trailmark", []),
-    "trailmark-structural": ("D. Static Analysis", "plugins/trailmark/skills/trailmark-structural", ["trailmark"]),
-    "trailmark-summary": ("C. Program Analysis", "plugins/trailmark/skills/trailmark-summary", ["trailmark"]),
-    "trailmark-finding-triage": ("F. Security Engineering", "plugins/trailmark/skills/trailmark-finding-triage", ["trailmark", "sarif-parsing"]),
-    "trailmark-review-gate": ("J. Git & GitHub Operations", "plugins/trailmark/skills/trailmark-review-gate", ["trailmark"]),
-    "trailmark-variant-neighborhood": ("D. Static Analysis", "plugins/trailmark/skills/trailmark-variant-neighborhood", ["trailmark"]),
-    "slicing-code-context": ("C. Program Analysis", "plugins/trailmark/skills/slicing-code-context", ["trailmark"]),
-    "graph-evolution": ("C. Program Analysis", "plugins/trailmark/skills/graph-evolution", ["trailmark"]),
-    "audit-augmentation": ("D. Static Analysis", "plugins/trailmark/skills/audit-augmentation", ["trailmark", "sarif-parsing"]),
-    "diagramming-code": ("B. Architecture & System Design", "plugins/trailmark/skills/diagramming-code", ["trailmark"]),
-    "audit-context-building": ("F. Security Engineering", "plugins/audit-context-building/skills/audit-context-building", []),
+    "trailmark-structural": (
+        "D. Static Analysis",
+        "plugins/trailmark/skills/trailmark-structural",
+        ["trailmark"],
+    ),
+    "trailmark-summary": (
+        "C. Program Analysis",
+        "plugins/trailmark/skills/trailmark-summary",
+        ["trailmark"],
+    ),
+    "trailmark-finding-triage": (
+        "F. Security Engineering",
+        "plugins/trailmark/skills/trailmark-finding-triage",
+        ["trailmark", "sarif-parsing"],
+    ),
+    "trailmark-review-gate": (
+        "J. Git & GitHub Operations",
+        "plugins/trailmark/skills/trailmark-review-gate",
+        ["trailmark"],
+    ),
+    "trailmark-variant-neighborhood": (
+        "D. Static Analysis",
+        "plugins/trailmark/skills/trailmark-variant-neighborhood",
+        ["trailmark"],
+    ),
+    "slicing-code-context": (
+        "C. Program Analysis",
+        "plugins/trailmark/skills/slicing-code-context",
+        ["trailmark"],
+    ),
+    "graph-evolution": (
+        "C. Program Analysis",
+        "plugins/trailmark/skills/graph-evolution",
+        ["trailmark"],
+    ),
+    "audit-augmentation": (
+        "D. Static Analysis",
+        "plugins/trailmark/skills/audit-augmentation",
+        ["trailmark", "sarif-parsing"],
+    ),
+    "diagramming-code": (
+        "B. Architecture & System Design",
+        "plugins/trailmark/skills/diagramming-code",
+        ["trailmark"],
+    ),
+    "audit-context-building": (
+        "F. Security Engineering",
+        "plugins/audit-context-building/skills/audit-context-building",
+        [],
+    ),
     "codeql": ("D. Static Analysis", "plugins/static-analysis/skills/codeql", ["sarif-parsing"]),
     "sarif-parsing": ("D. Static Analysis", "plugins/static-analysis/skills/sarif-parsing", []),
     "semgrep": ("D. Static Analysis", "plugins/static-analysis/skills/semgrep", ["sarif-parsing"]),
-    "differential-review": ("F. Security Engineering", "plugins/differential-review/skills/differential-review", []),
-    "variant-analysis": ("D. Static Analysis", "plugins/variant-analysis/skills/variant-analysis", []),
-    "spec-to-code-compliance": ("E. Symbolic & Formal Verification", "plugins/spec-to-code-compliance/skills/spec-to-code-compliance", []),
-    "property-based-testing": ("G. Software Testing & QA", "plugins/property-based-testing/skills/property-based-testing", []),
-    "mutation-testing": ("G. Software Testing & QA", "plugins/mutation-testing/skills/mutation-testing", []),
-    "fp-check": ("F. Security Engineering", "plugins/fp-check/skills/fp-check", ["hooks omitted (Claude-only)"]),
+    "differential-review": (
+        "F. Security Engineering",
+        "plugins/differential-review/skills/differential-review",
+        [],
+    ),
+    "variant-analysis": (
+        "D. Static Analysis",
+        "plugins/variant-analysis/skills/variant-analysis",
+        [],
+    ),
+    "spec-to-code-compliance": (
+        "E. Symbolic & Formal Verification",
+        "plugins/spec-to-code-compliance/skills/spec-to-code-compliance",
+        [],
+    ),
+    "property-based-testing": (
+        "G. Software Testing & QA",
+        "plugins/property-based-testing/skills/property-based-testing",
+        [],
+    ),
+    "mutation-testing": (
+        "G. Software Testing & QA",
+        "plugins/mutation-testing/skills/mutation-testing",
+        [],
+    ),
+    "fp-check": (
+        "F. Security Engineering",
+        "plugins/fp-check/skills/fp-check",
+        ["hooks omitted (Claude-only)"],
+    ),
     "sharp-edges": ("F. Security Engineering", "plugins/sharp-edges/skills/sharp-edges", []),
-    "post-patch-validation": ("G. Software Testing & QA", "plugins/post-patch-validation/skills/post-patch-validation", []),
+    "post-patch-validation": (
+        "G. Software Testing & QA",
+        "plugins/post-patch-validation/skills/post-patch-validation",
+        [],
+    ),
     "atheris": ("G. Software Testing & QA", "plugins/testing-handbook-skills/skills/atheris", []),
-    "coverage-analysis": ("G. Software Testing & QA", "plugins/testing-handbook-skills/skills/coverage-analysis", []),
-    "fuzzing-dictionary": ("G. Software Testing & QA", "plugins/testing-handbook-skills/skills/fuzzing-dictionary", []),
-    "fuzzing-obstacles": ("G. Software Testing & QA", "plugins/testing-handbook-skills/skills/fuzzing-obstacles", []),
-    "semgrep-rule-creator": ("D. Static Analysis", "plugins/semgrep-rule-creator/skills/semgrep-rule-creator", ["semgrep"]),
-    "semgrep-rule-variant-creator": ("D. Static Analysis", "plugins/semgrep-rule-variant-creator/skills/semgrep-rule-variant-creator", ["semgrep-rule-creator", "optional Claude Workflow JS omitted"]),
-    "agentic-actions-auditor": ("K. DevSecOps & Supply-Chain Security", "plugins/agentic-actions-auditor/skills/agentic-actions-auditor", []),
-    "supply-chain-risk-auditor": ("K. DevSecOps & Supply-Chain Security", "plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor", []),
-    "modern-python": ("A. Core Engineering", "plugins/modern-python/skills/modern-python", ["hooks/shims omitted (unreviewed bash shims)"]),
-    "open-sourcing": ("M. Documentation & Release Engineering", "plugins/open-sourcing/skills/open-sourcing", []),
-    "dimensional-analysis": ("E. Symbolic & Formal Verification", "plugins/dimensional-analysis/skills/dimensional-analysis", ["_plugins/dimensional-analysis/agents"]),
-    "regression-hunt": ("G. Software Testing & QA", "plugins/regression-hunt/skills/regression-hunt", ["_plugins/regression-hunt/{docs,references,scripts}"]),
-    "prepare-regression": ("G. Software Testing & QA", "plugins/regression-hunt/skills/prepare-regression", ["regression-hunt"]),
-    "hunt-regressions": ("G. Software Testing & QA", "plugins/regression-hunt/skills/hunt-regressions", ["regression-hunt"]),
-    "reproduce-regression": ("G. Software Testing & QA", "plugins/regression-hunt/skills/reproduce-regression", ["regression-hunt"]),
-    "replay-regression": ("G. Software Testing & QA", "plugins/regression-hunt/skills/replay-regression", ["regression-hunt"]),
-    "adjudicate-regression": ("G. Software Testing & QA", "plugins/regression-hunt/skills/adjudicate-regression", ["regression-hunt"]),
-    "report-regressions": ("G. Software Testing & QA", "plugins/regression-hunt/skills/report-regressions", ["regression-hunt"]),
-    "patching-bugs": ("A. Core Engineering", "plugins/patching-bugs/skills/patching-bugs", ["_plugins/patching-bugs/{references,schemas,scripts}", "regression-hunt"]),
-    "reproduce-bug": ("G. Software Testing & QA", "plugins/patching-bugs/skills/reproduce-bug", ["patching-bugs"]),
-    "validate-bug": ("G. Software Testing & QA", "plugins/patching-bugs/skills/validate-bug", ["patching-bugs"]),
-    "implement-patch": ("A. Core Engineering", "plugins/patching-bugs/skills/implement-patch", ["patching-bugs"]),
-    "prove-patch": ("E. Symbolic & Formal Verification", "plugins/patching-bugs/skills/prove-patch", ["patching-bugs"]),
+    "coverage-analysis": (
+        "G. Software Testing & QA",
+        "plugins/testing-handbook-skills/skills/coverage-analysis",
+        [],
+    ),
+    "fuzzing-dictionary": (
+        "G. Software Testing & QA",
+        "plugins/testing-handbook-skills/skills/fuzzing-dictionary",
+        [],
+    ),
+    "fuzzing-obstacles": (
+        "G. Software Testing & QA",
+        "plugins/testing-handbook-skills/skills/fuzzing-obstacles",
+        [],
+    ),
+    "semgrep-rule-creator": (
+        "D. Static Analysis",
+        "plugins/semgrep-rule-creator/skills/semgrep-rule-creator",
+        ["semgrep"],
+    ),
+    "semgrep-rule-variant-creator": (
+        "D. Static Analysis",
+        "plugins/semgrep-rule-variant-creator/skills/semgrep-rule-variant-creator",
+        ["semgrep-rule-creator", "optional Claude Workflow JS omitted"],
+    ),
+    "agentic-actions-auditor": (
+        "K. DevSecOps & Supply-Chain Security",
+        "plugins/agentic-actions-auditor/skills/agentic-actions-auditor",
+        [],
+    ),
+    "supply-chain-risk-auditor": (
+        "K. DevSecOps & Supply-Chain Security",
+        "plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor",
+        [],
+    ),
+    "modern-python": (
+        "A. Core Engineering",
+        "plugins/modern-python/skills/modern-python",
+        ["hooks/shims omitted (unreviewed bash shims)"],
+    ),
+    "open-sourcing": (
+        "M. Documentation & Release Engineering",
+        "plugins/open-sourcing/skills/open-sourcing",
+        [],
+    ),
+    "dimensional-analysis": (
+        "E. Symbolic & Formal Verification",
+        "plugins/dimensional-analysis/skills/dimensional-analysis",
+        ["_plugins/dimensional-analysis/agents"],
+    ),
+    "regression-hunt": (
+        "G. Software Testing & QA",
+        "plugins/regression-hunt/skills/regression-hunt",
+        ["_plugins/regression-hunt/{docs,references,scripts}"],
+    ),
+    "prepare-regression": (
+        "G. Software Testing & QA",
+        "plugins/regression-hunt/skills/prepare-regression",
+        ["regression-hunt"],
+    ),
+    "hunt-regressions": (
+        "G. Software Testing & QA",
+        "plugins/regression-hunt/skills/hunt-regressions",
+        ["regression-hunt"],
+    ),
+    "reproduce-regression": (
+        "G. Software Testing & QA",
+        "plugins/regression-hunt/skills/reproduce-regression",
+        ["regression-hunt"],
+    ),
+    "replay-regression": (
+        "G. Software Testing & QA",
+        "plugins/regression-hunt/skills/replay-regression",
+        ["regression-hunt"],
+    ),
+    "adjudicate-regression": (
+        "G. Software Testing & QA",
+        "plugins/regression-hunt/skills/adjudicate-regression",
+        ["regression-hunt"],
+    ),
+    "report-regressions": (
+        "G. Software Testing & QA",
+        "plugins/regression-hunt/skills/report-regressions",
+        ["regression-hunt"],
+    ),
+    "patching-bugs": (
+        "A. Core Engineering",
+        "plugins/patching-bugs/skills/patching-bugs",
+        ["_plugins/patching-bugs/{references,schemas,scripts}", "regression-hunt"],
+    ),
+    "reproduce-bug": (
+        "G. Software Testing & QA",
+        "plugins/patching-bugs/skills/reproduce-bug",
+        ["patching-bugs"],
+    ),
+    "validate-bug": (
+        "G. Software Testing & QA",
+        "plugins/patching-bugs/skills/validate-bug",
+        ["patching-bugs"],
+    ),
+    "implement-patch": (
+        "A. Core Engineering",
+        "plugins/patching-bugs/skills/implement-patch",
+        ["patching-bugs"],
+    ),
+    "prove-patch": (
+        "E. Symbolic & Formal Verification",
+        "plugins/patching-bugs/skills/prove-patch",
+        ["patching-bugs"],
+    ),
 }
 
 SUPERPOWERS_SKILLS = {
@@ -129,7 +285,7 @@ def build_lockfile(repo_root: Path) -> dict:
     if cfg_errors:
         raise RuntimeError(f"Discovery errors: {cfg_errors}")
 
-    ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    ts = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     imported_records = []
     native_records = []
 
@@ -149,7 +305,9 @@ def build_lockfile(repo_root: Path) -> dict:
                     "local_provenance": rel_dest,
                     "creation_date": "2026-12-23",
                     "capability": fm.get("metadata", {}).get("covers", ""),
-                    "evaluation_cases": eval_ref.relative_to(repo_root).as_posix() if eval_ref.exists() else None,
+                    "evaluation_cases": eval_ref.relative_to(repo_root).as_posix()
+                    if eval_ref.exists()
+                    else None,
                     "license": fm.get("license", "Apache-2.0"),
                     "validation_status": val_status,
                     "sha256_manifest": manifest,
@@ -225,7 +383,9 @@ def main(argv: list[str] | None = None) -> int:
     out = args.output or (root / "skills.lock.json")
     data = build_lockfile(root)
     out.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {out} ({data['total_skills']} skills: {data['imported_count']} imported, {data['native_count']} native)")
+    print(
+        f"Wrote {out} ({data['total_skills']} skills: {data['imported_count']} imported, {data['native_count']} native)"
+    )
     return 0
 
 

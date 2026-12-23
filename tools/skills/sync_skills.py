@@ -67,7 +67,9 @@ def sync_to_target(
 ) -> SyncSummary:
     """Synchronize canonical skills into a client discovery folder safely and idempotently."""
     if target_key not in SUPPORTED_TARGETS:
-        raise ValueError(f"Unsupported target {target_key!r}; expected one of {sorted(SUPPORTED_TARGETS)}")
+        raise ValueError(
+            f"Unsupported target {target_key!r}; expected one of {sorted(SUPPORTED_TARGETS)}"
+        )
     repo_root = repo_root.resolve()
     target_dir = (repo_root / SUPPORTED_TARGETS[target_key]).resolve()
     if not target_dir.is_relative_to(repo_root.resolve()):
@@ -105,21 +107,29 @@ def sync_to_target(
                 continue
             summary.updated += 1
             if apply:
-                _copy_skill_atomic(sk.path, dest, simulate_interrupt=(simulate_interrupt and idx == 0))
+                _copy_skill_atomic(
+                    sk.path, dest, simulate_interrupt=(simulate_interrupt and idx == 0)
+                )
         else:
             summary.created += 1
             if apply:
-                _copy_skill_atomic(sk.path, dest, simulate_interrupt=(simulate_interrupt and idx == 0))
+                _copy_skill_atomic(
+                    sk.path, dest, simulate_interrupt=(simulate_interrupt and idx == 0)
+                )
 
     return summary
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Safely sync canonical AXIOMTRACE skills to client discovery paths.")
+    parser = argparse.ArgumentParser(
+        description="Safely sync canonical AXIOMTRACE skills to client discovery paths."
+    )
     parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--target", choices=sorted(SUPPORTED_TARGETS), required=True)
     parser.add_argument("--apply", action="store_true", help="Apply changes (default is dry-run).")
-    parser.add_argument("--overwrite-unmanaged", action="store_true", help="Replace unmanaged conflicting folders.")
+    parser.add_argument(
+        "--overwrite-unmanaged", action="store_true", help="Replace unmanaged conflicting folders."
+    )
     args = parser.parse_args(argv)
 
     summary = sync_to_target(

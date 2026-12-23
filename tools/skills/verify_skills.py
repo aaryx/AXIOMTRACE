@@ -102,9 +102,10 @@ def validate_single_skill(
         errors.append(f"{prefix} 'description' exceeds 1024 chars ({len(desc)})")
 
     compat = fm.get("compatibility")
-    if compat is not None:
-        if not isinstance(compat, str) or not compat.strip() or len(compat) > 500:
-            errors.append(f"{prefix} Invalid 'compatibility' (must be 1..500 chars string)")
+    if compat is not None and (
+        not isinstance(compat, str) or not compat.strip() or len(compat) > 500
+    ):
+        errors.append(f"{prefix} Invalid 'compatibility' (must be 1..500 chars string)")
 
     meta = fm.get("metadata")
     if meta is not None and not isinstance(meta, dict):
@@ -175,9 +176,7 @@ def validate_workspace(
     seen: dict[str, Path] = {}
     for sk in discovered:
         if sk.name in seen:
-            report.errors.append(
-                f"Duplicate skill name {sk.name!r}: {seen[sk.name]} and {sk.path}"
-            )
+            report.errors.append(f"Duplicate skill name {sk.name!r}: {seen[sk.name]} and {sk.path}")
         else:
             seen[sk.name] = sk.path
 
@@ -223,7 +222,8 @@ def validate_workspace(
             missing = set(expected_manifest) - set(actual_manifest)
             extra = set(actual_manifest) - set(expected_manifest)
             changed = [
-                k for k in set(expected_manifest) & set(actual_manifest)
+                k
+                for k in set(expected_manifest) & set(actual_manifest)
                 if expected_manifest[k] != actual_manifest[k]
             ]
             report.errors.append(
@@ -231,16 +231,22 @@ def validate_workspace(
             )
 
     for locked_name in sorted(set(locked_entries) - set(seen)):
-        report.errors.append(f"[{locked_name}] Present in skills.lock.json but not discovered on disk")
+        report.errors.append(
+            f"[{locked_name}] Present in skills.lock.json but not discovered on disk"
+        )
 
     return report
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Validate AXIOMTRACE skills and integrity lockfile.")
+    parser = argparse.ArgumentParser(
+        description="Validate AXIOMTRACE skills and integrity lockfile."
+    )
     parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--no-lockfile", action="store_true", help="Skip lockfile verification.")
-    parser.add_argument("--strict-extensions", action="store_true", help="Treat non-core extension keys as errors.")
+    parser.add_argument(
+        "--strict-extensions", action="store_true", help="Treat non-core extension keys as errors."
+    )
     args = parser.parse_args(argv)
 
     rep = validate_workspace(
@@ -248,7 +254,9 @@ def main(argv: list[str] | None = None) -> int:
         require_lockfile=not args.no_lockfile,
         strict_extensions=args.strict_extensions,
     )
-    print(f"Checked skills: {rep.checked_skills}, Passed: {rep.passed_skills}, Warnings: {len(rep.warnings)}, Errors: {len(rep.errors)}")
+    print(
+        f"Checked skills: {rep.checked_skills}, Passed: {rep.passed_skills}, Warnings: {len(rep.warnings)}, Errors: {len(rep.errors)}"
+    )
     for w in rep.warnings:
         print(f"WARN: {w}")
     for e in rep.errors:
