@@ -1,5 +1,13 @@
 """Lexical scopes, deterministic symbol tables, validation, and serialization."""
 
+from axiomtrace.symbols.import_resolver import (
+    ImportBindingRecord,
+    ImportCycleRecord,
+    ImportResolutionResult,
+    ImportResolutionStatus,
+    extract_declared_dependencies,
+    resolve_repository_imports,
+)
 from axiomtrace.symbols.models import (
     ClosureCaptureRecord,
     EvidenceProvenance,
@@ -29,6 +37,10 @@ from axiomtrace.symbols.validation import validate_symbol_table
 __all__ = [
     "ClosureCaptureRecord",
     "EvidenceProvenance",
+    "ImportBindingRecord",
+    "ImportCycleRecord",
+    "ImportResolutionResult",
+    "ImportResolutionStatus",
     "ModuleSymbolTable",
     "ReferenceKind",
     "ReferenceRecord",
@@ -43,6 +55,8 @@ __all__ = [
     "build_module_symbol_table",
     "build_repository_symbol_table",
     "compute_symbol_table_hash",
+    "extract_declared_dependencies",
+    "resolve_repository_imports",
     "symbol_table_from_json",
     "symbol_table_to_json",
     "validate_symbol_table",
