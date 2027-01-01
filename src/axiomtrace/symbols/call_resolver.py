@@ -269,7 +269,23 @@ def resolve_repository_calls(
                     sub_queue.append(nxt)
         return found
 
-    # Extract conservative static type hints `(scope_id, var_name) -> class_sym_id | "__CONFLICT__"`
+    def _resolve_external_type_from_ref(ref: ReferenceRecord | None) -> str | None:
+        if ref is None or ref.target_symbol_id is None:
+            return None
+        sym = sym_by_id.get(ref.target_symbol_id)
+        if sym is None or sym.kind != SymbolKind.IMPORT_ALIAS:
+            return None
+        binding = import_by_key.get((sym.file_id, sym.scope_id, sym.name))
+        if (
+            binding is not None
+            and binding.status == ImportResolutionStatus.RESOLVED_EXTERNAL
+            and binding.target_module
+        ):
+            target_part = binding.target_symbol_name or sym.name
+            return f"ext:{binding.target_module}.{target_part}"
+        return None
+
+    # Extract conservative static type hints `(scope_id, var_name) -> class_sym_id | ext:<target> | "__CONFLICT__"`
     var_types: dict[tuple[str, str], str] = {}
 
     def _record_var_type(sc_id: str, var_name: str, cls_id: str) -> None:
@@ -320,13 +336,18 @@ def resolve_repository_calls(
                 if p_ident and p_ident.symbol_name and t_node and t_node.child_ids:
                     type_ident = by_id.get(t_node.child_ids[0])
                     if type_ident:
-                        cls_sym = _resolve_class_symbol_from_ref(
-                            ref_by_ir.get((mod_sym.file_id, type_ident.node_id))
-                        )
+                        t_ref = ref_by_ir.get((mod_sym.file_id, type_ident.node_id))
+                        cls_sym = _resolve_class_symbol_from_ref(t_ref)
                         if cls_sym is not None:
                             _record_var_type(
                                 _scope_for_ir_node(n), p_ident.symbol_name, cls_sym.symbol_id
                             )
+                        else:
+                            ext_tag = _resolve_external_type_from_ref(t_ref)
+                            if ext_tag is not None:
+                                _record_var_type(
+                                    _scope_for_ir_node(n), p_ident.symbol_name, ext_tag
+                                )
 
             elif (
                 n.kind == IRNodeKind.ASSIGNMENT
@@ -345,27 +366,35 @@ def resolve_repository_calls(
                     ),
                     None,
                 )
-                assigned_cls: SymbolRecord | None = None
+                assigned_tag: str | None = None
                 if t_node and t_node.child_ids:
                     type_ident = by_id.get(t_node.child_ids[0])
                     if type_ident:
-                        assigned_cls = _resolve_class_symbol_from_ref(
-                            ref_by_ir.get((mod_sym.file_id, type_ident.node_id))
+                        t_ref = ref_by_ir.get((mod_sym.file_id, type_ident.node_id))
+                        assigned_cls = _resolve_class_symbol_from_ref(t_ref)
+                        assigned_tag = (
+                            assigned_cls.symbol_id
+                            if assigned_cls is not None
+                            else _resolve_external_type_from_ref(t_ref)
                         )
                 rhs = by_id.get(n.child_ids[-1])
                 if (
-                    assigned_cls is None
+                    assigned_tag is None
                     and rhs is not None
                     and rhs.kind == IRNodeKind.CALL
                     and rhs.child_ids
                 ):
                     callee_ident = by_id.get(rhs.child_ids[0])
                     if callee_ident is not None:
-                        assigned_cls = _resolve_class_symbol_from_ref(
-                            ref_by_ir.get((mod_sym.file_id, callee_ident.node_id))
+                        c_ref = ref_by_ir.get((mod_sym.file_id, callee_ident.node_id))
+                        ctor_cls = _resolve_class_symbol_from_ref(c_ref)
+                        assigned_tag = (
+                            ctor_cls.symbol_id
+                            if ctor_cls is not None
+                            else _resolve_external_type_from_ref(c_ref)
                         )
-                if assigned_cls is not None:
-                    _record_var_type(sc_id, lhs.symbol_name, assigned_cls.symbol_id)
+                if assigned_tag is not None:
+                    _record_var_type(sc_id, lhs.symbol_name, assigned_tag)
                 elif n.cst_type == "assignment":
                     # Non-constructor reassignment clears unambiguous static class type
                     var_types[(sc_id, lhs.symbol_name)] = "__CONFLICT__"
@@ -675,7 +704,11 @@ def resolve_repository_calls(
                                     typed_cls_id = ctor_cls.symbol_id
                                     conf_tag = "EXACT"
 
-                        if typed_cls_id is not None:
+                        if typed_cls_id is not None and typed_cls_id.startswith("ext:"):
+                            status = CallTargetStatus.EXTERNAL
+                            external_target = f"{typed_cls_id[4:]}.{attr_name}"
+                            reason = "external_receiver_method_call"
+                        elif typed_cls_id is not None:
                             cands = _resolve_method_on_class(
                                 typed_cls_id,
                                 attr_name,
