@@ -276,8 +276,13 @@ def normalize_parse_result(
                 )
 
         if not cst_node.is_error and not cst_node.is_missing:
-            for child in reversed(cst_node.children):
-                stack.append((child, node_id))
+            if cst_node.type == "string":
+                for child in reversed(cst_node.children):
+                    if child.type == "interpolation":
+                        stack.append((child, node_id))
+            elif cst_node.type not in {"integer", "float", "true", "false", "none", "identifier"}:
+                for child in reversed(cst_node.children):
+                    stack.append((child, node_id))
 
     finalized_nodes = tuple(
         n.model_copy(update={"child_ids": tuple(children_map.get(n.node_id, ()))}) for n in nodes
