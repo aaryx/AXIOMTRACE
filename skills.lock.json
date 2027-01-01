@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T14:24:10Z",
+  "generated_at": "2027-01-01T03:17:36Z",
   "canonical_discovery_config": ".agents/skills.json",
   "total_skills": 90,
   "imported_count": 76,
@@ -23,7 +23,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -43,7 +43,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -57,27 +57,27 @@
       "local_destination": "skills/agentic-actions-auditor",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "e6c84afd7e5a81a42a605f3584e42372aa148dbc433917d51a4ae97fd1fa197e",
-        "agents/openai.yaml": "9238d51af8d184ab9ca6ba20e525de75e9379c6a1b2a106323289c654a5480da",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb",
-        "references/action-profiles.md": "02a1b114f62185ce50cd51a18457e8f1cf4882f63980afeae487708d8ce9339e",
-        "references/cross-file-resolution.md": "51bb540d11013e25f5fff577f370945ae7fdc79d7a0e499ad2865baf573fce71",
-        "references/foundations.md": "9456a2b31fa69aa3f0314ab6358ec5d99b96bddc395c52db9e67ce0824bcc9c9",
-        "references/vector-a-env-var-intermediary.md": "33d81c70f7a7889d8f37775a811d1682f0a9b7d72095e7f01f442c5781679a95",
-        "references/vector-b-direct-expression-injection.md": "9795d6daeca552fd2230fb2b464c8bf3591b61d31ad16c6fba0f3b657f7201fd",
-        "references/vector-c-cli-data-fetch.md": "5bb59aa3c04e09c22fbd67d9c7d2d3f29f1b4c31b43b7527429cb82972bd90e2",
-        "references/vector-d-pr-target-checkout.md": "87344b662f7c47e6a2a7acbac22ad091ad7f64f9ab64ed0c9eec64eea9cf95d0",
-        "references/vector-e-error-log-injection.md": "e2c43ce5e0d47081494bef2fc022a76627e8354343afe98fc735e13e0edb95ac",
-        "references/vector-f-subshell-expansion.md": "04a0dca8a1d49c9c1f1a51e38a23a03589b553907d2d4c97dd50153116c9be9f",
-        "references/vector-g-eval-of-ai-output.md": "060c7fb47b02e4715c8d843881f2673580dc487ef1e2b55992c41e0fd10ed944",
-        "references/vector-h-dangerous-sandbox-configs.md": "72daf1d46dfcfa89885fc0357fd70ce4c2b70d00893a5920a03abe18d83d8898",
-        "references/vector-i-wildcard-allowlists.md": "f2477a8b0013479ffed89e90085631e04479c262ae4aa8cc3c22b274b851da62"
+        "SKILL.md": "b2bdb88d559bc37e6c2c8314e28e7a2eb47e7cdd9da51e77da347d3517326dc0",
+        "agents/openai.yaml": "e0e73b657e0414fc844cf000fb3a930e7c801db193a16d19620f764538100072",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05",
+        "references/action-profiles.md": "bbfaf6abe69b57e6289948340aa649482378b53f752a25cba92e7d4a740c4324",
+        "references/cross-file-resolution.md": "b7d0d31fa24f1b987953ef0c11dc22ad48e81675b34de65c65ff79a74a3e6084",
+        "references/foundations.md": "722ee7ea1dc06af8fa8cbb6cacb62f3c7c70139c8ed402752dd12c851a195d0e",
+        "references/vector-a-env-var-intermediary.md": "7903992f54409760aae64ddb45bb3c26032223443f746ac6e3d8fd281bda877d",
+        "references/vector-b-direct-expression-injection.md": "be6e5baff68d6770665ce6c7b7995c92dfdec3866b96ea21330c94b340499631",
+        "references/vector-c-cli-data-fetch.md": "f11d2333f2b3800215311047c0b0ad35a1020c79dbb77614ff66a8c1fef16252",
+        "references/vector-d-pr-target-checkout.md": "fc029037bb219aed5e130708eb4911ad235e47f1394e2155b5e40175ddb2d187",
+        "references/vector-e-error-log-injection.md": "2c93623d96f49c4ab70bc2dd92e111b2cfca68ff70aaf579efd86812b0df15a9",
+        "references/vector-f-subshell-expansion.md": "d6ede1d6a7769e1b75faed3dfeba7d212e0115fb9ddb09d39145bf65d062ba7f",
+        "references/vector-g-eval-of-ai-output.md": "b9a47a41dd1470cc469cc030cd6cd6059b35741c78ba9f494c1d18b2fd65b686",
+        "references/vector-h-dangerous-sandbox-configs.md": "892cb478d91c2e155b4084c5cf707bea5045bb4e2a11c7a5a1131b6212690b86",
+        "references/vector-i-wildcard-allowlists.md": "68a4cd774ad829e535a8ec15ee492caefbae8e46f115f345b7f2bf2fecf88f86"
       },
       "dependencies": [],
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -97,7 +97,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -111,11 +111,11 @@
       "local_destination": "skills/atheris",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "889e2dd92395e373d42032c914c7c0fdb944a8c90fec62df6f6bddf2ece248e4",
-        "examples.md": "1c187d4b443722f24126c1208e8937b5e2c7fc480cbff2653956a4d9afa090b8",
-        "structured-input.md": "d67d1ec68792cd58fa88621a837b661b3c52fec6d147d881908cfcc3721e1113",
-        "agents/openai.yaml": "59ae719f20fb2a94d10acd25534f25c5de273a2d0f1e8f25e8f13e7a89773d92",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb"
+        "SKILL.md": "133306875d88bb063636a9165c56141ac8b30d3b993db3740f166693dfeecbb5",
+        "examples.md": "e5ed1413286ca10ea238b9952a3ef19db13e2f4b24b2aaf18ec908bfaacfc815",
+        "structured-input.md": "0f33bf58db91eaabc2bbff2e4eec5c3811ab5a74866ce4698320dfa384d76f4b",
+        "agents/openai.yaml": "6f27be8bad0d46dae80d0bab910a0b649e22e6b4cbb85797b3edbee73b4dcbf5",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05"
       },
       "dependencies": [],
       "compatibility_status": "COMPATIBLE_WITH_WARNINGS",
@@ -123,7 +123,7 @@
         "[atheris] Host-specific extension frontmatter key: 'type'"
       ],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED_WITH_WARNINGS"
     },
     {
@@ -137,10 +137,10 @@
       "local_destination": "skills/audit-augmentation",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "3323f48d0c18d5e0b85f39919405620015829c044a7071dab0aadee0668554d5",
-        "agents/openai.yaml": "229b93b78d6465c65b33d1e8c553e098242af07c78413961f9db4ae83f9bc3b5",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb",
-        "references/formats.md": "51829356ba3933847b2b4bc9faf5396fcea83ffd3d7c4c933f3662e08aef179a"
+        "SKILL.md": "164ab881bfc63e77c782cfc6b67b2bb6887695425d3654c6c4d498004392b1f7",
+        "agents/openai.yaml": "74c9300c455544a458ff6c4ec6f6409af1acfb1a2319b1eeef02044c72210aa5",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05",
+        "references/formats.md": "6cd3a692beab075ecf8aff4a2f3b5bfb25372b16be2ac796eb23b9881667ab0d"
       },
       "dependencies": [
         "trailmark",
@@ -149,7 +149,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -163,18 +163,18 @@
       "local_destination": "skills/audit-context-building",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "a28f78b28601ff6babc007da0579408b6afaec4b5935e5b78436603a3387c972",
-        "agents/openai.yaml": "264e5683dee0d6c6cc587c148f7389cae7cfe5004a4ad614d8cc30ee3e4121ca",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb",
-        "resources/ANALYSIS_FORMAT.md": "97e7b2a967f60c45c0b1d103ccbb3fef971e5fde696d6c80e2455dc898b8e5b8",
-        "resources/DOMAIN_NOTES.md": "22a1403b83fb77496c588beb41a760b92ad26d4d9089c866b8ecc80787386c1a",
-        "resources/FUNCTION_MICRO_ANALYSIS_EXAMPLE.md": "744f72cf1b1a961748a8e3ca597f9608e6c81d34d83f58a8d96f77a5a204388e"
+        "SKILL.md": "33fa693dc6e166cfa4919e4373cb6578c009d296234c2ae7cb3cd4e79b443765",
+        "agents/openai.yaml": "1d66ff830ff41ce751286d588a0ffeb95ed56d1b42e279fa2c8eebff10f4e59e",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05",
+        "resources/ANALYSIS_FORMAT.md": "029532945776fb0fcbc866f19cd6114fe4152cd3dea1c0f44b266ec13a2cc6e8",
+        "resources/DOMAIN_NOTES.md": "ca3090f7f8d18f7145b253b283f5d33c36b314cea231aae8466bf23f122e2ed1",
+        "resources/FUNCTION_MICRO_ANALYSIS_EXAMPLE.md": "3351010d83b61bfb34a0359498f153817fdfa6528cead54536b06e035ff2399c"
       },
       "dependencies": [],
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -201,7 +201,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -228,7 +228,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -242,40 +242,40 @@
       "local_destination": "skills/codeql",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "611ea72990bc27c93bdf30a51117bbe50054749e67689f2a54cb25ae493ff4d5",
-        "agents/openai.yaml": "1a1986417436051b8038a9606febbc348f1a7c3396c1365d127fc555d0798aae",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb",
-        "references/build-fixes.md": "be6cbaebeb6f0b8f37c1eb3f4447ddea08125df04f5efe47829c2b5f8e4bf495",
-        "references/diagnostic-query-templates.md": "76c4357cd9cf153903c525a98be362664b9efc1b4f7acf3c375288562da6e9ac",
-        "references/extension-yaml-format.md": "b50fddcd3d33a5c51fc52601f15f4b951bc596c355ce2dda2bcf10408a1bc7ee",
-        "references/important-only-suite.md": "b2071b3da31a578aeffcedb4e04acc2cef5e403f1a14369047e363499d350013",
-        "references/language-details.md": "445c7d85b4d97a0ffa007a76e14b662861d284e0f5d907857ce20b87140aca5d",
-        "references/macos-arm64e-workaround.md": "45231dbe457e63166e2fb6fa2f3d46a369da976efdb2782ca7bbf3e1da2ed793",
-        "references/performance-tuning.md": "a150a4783407ac9384a77bd96424819ac4060947054e17ed588f96d9286a3861",
-        "references/quality-assessment.md": "86dcc2f4e6a4186f6fa9d91d3abc406f692d24756dadaf18dbf26c4cc0d1d7c9",
-        "references/ruleset-catalog.md": "774ab784a75a37f2ef0f0802d0e2073451a4e1a1cf9fb251b86e3fcb1fcf89c1",
-        "references/run-all-suite.md": "19358489d47bf353b611856dd5c08c99d98d8e66ad0ce2cf60d2091f8a690082",
-        "references/sarif-processing.md": "93c9a544cc626e1f1faaf1525f32b9afd2b40114dbd62e5c258637ad92b70582",
-        "references/threat-models.md": "8fcef5cbb3f30379b94b1aedafdaaf7e41f0f2c67caa3de7e95735472b8d8ef9",
-        "scripts/build_log.sh": "5c4675a22d2bc39529a633855a7d9f1b8e54be6dd09fc7b23bce6a5ecaa05356",
-        "scripts/check_db_quality.py": "09e1ef5e95032e53c566186b6d471647bc56591870ddaf97757aed2abbd9c94d",
-        "scripts/find_databases.sh": "db8a0acc9435329c8aad8d3920aa5b033446f8733e326e37fce24f5972680961",
-        "scripts/generate_suite.sh": "8cc2813c500115e63089eccc55cb8d1028d4677eaf94443e36eacb6ad3d0b30f",
-        "scripts/pyproject.toml": "9fcba33015698b67f56ce7f8ac987beb3dfcf446162d5c6c38e00e40184798b0",
-        "scripts/test_build_log.py": "b09368893ec0a03e9c0de4284cb80f900661fbe97c1bd1420f9824377b054f5c",
-        "scripts/test_build_mode_claims.py": "bee7a4df2ac928f43089683895f412e11e483299e7907efe2e89c4f965e7fa63",
-        "scripts/test_check_db_quality.py": "e42343085e3220948b78422b3c67c4b2c2fac70e53cbd0f483dd5dc0fc3d627a",
-        "scripts/test_find_databases.py": "14c862ab243192dab9a99719bbe8e16e9fb5723c92f1b6ce7f21f3764ba708bb",
-        "scripts/test_generation_scripts.py": "1fab1326715081d93720f17f61be899d7aecefb62e0a5135378eced97583fb2e",
-        "scripts/test_script_flags.py": "02f08cb6d646be262fc93ca070205ecd70c6b76313a14600a9d2714497db434e",
-        "scripts/test_section_pointers.py": "6b8861eb2fbe6082ea0673d16608a89adcc6bbfaea9c001ea3680a8184e3ceaa",
-        "scripts/test_shell_blocks.py": "c9c93810fbefbf4de21880c45795cdd7569b5601fdef67930a4108fb06fb0ea3",
-        "scripts/test_suite_templates.py": "c8c5b7cb9e81db95fd03d7fa7010eff5e859bd4dfd76cdfc8b5f1d74061c0b74",
-        "scripts/test_verify_query_suite.py": "f7a58e1f3d45176f8e87d5fddacf1ebda0ae7850828b056cbdb7c4384fd3f79b",
-        "scripts/verify_query_suite.py": "f29052767782a84b386be182dc8625a76d38e4b7b91eead65336abebcef61998",
-        "workflows/build-database.md": "cd64da2daa97a7262517e44cec17bacb1d2e924aa86c35c1b2781851a004933f",
-        "workflows/create-data-extensions.md": "cbcca5b1e7396a5a6d05a8ab18ab86881a3db879a2c8a3ba975804d472c10f27",
-        "workflows/run-analysis.md": "a9e045944b6ebec690a3c38181dfc15926efef7acdb51736dbb3d1d19789278f"
+        "SKILL.md": "1a6d919ff80f83b262daf650552af6eb6d2c32b19d0c529b70efe0c116b675cf",
+        "agents/openai.yaml": "c6efac43fae29e05e5ae324212fab758247aae62701c45e906ea03d7c3eef8ef",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05",
+        "references/build-fixes.md": "e4af17ecbe5a6784e3c011fec1f093ce25e5c852cd92be97caaeaea0be10ca1a",
+        "references/diagnostic-query-templates.md": "c27a979094f8de6d1d341a838de52952a98385ff75c9439a7e76ba3bb3fbe662",
+        "references/extension-yaml-format.md": "c98903da4f21fd94816c520f6fdaba8d12e08b4bd55f85233c487e3baf39a1a6",
+        "references/important-only-suite.md": "9f2fbb57b0e02fe964ad268b11ad88c9598b38314fc008016caa615cf303b3a5",
+        "references/language-details.md": "f0857914eeabfb96929c2d1a8f086e92c0a3973cc2ac8460f371fedc2d023818",
+        "references/macos-arm64e-workaround.md": "72d7c9fc2be8368968516857fe4e32211473b92cc8bc3ef1d28530aaf744d1fe",
+        "references/performance-tuning.md": "536473b91e8574c18a3a943df2e4328615bbabbd899c76827d345ff7be986b7d",
+        "references/quality-assessment.md": "2acbb61d487211a0d6342ef86f774de3d4e05496185d337e09cb39810bcae08a",
+        "references/ruleset-catalog.md": "2b139ae593865548a596fb5b78694cb09d4a1959beb5225a5d8a914155a72165",
+        "references/run-all-suite.md": "bbac653d6e8ea115fa7df47307729745157bb60868939a71167c30cc18dcffb6",
+        "references/sarif-processing.md": "abde04ca479a372ed134150cd9cd1fd2b45cd7b4b45386034a2b3f4d415f6f9b",
+        "references/threat-models.md": "fd4252f0fc71734ab756ff51bead1b894397bf67382b2337cbe0b0de4672cefd",
+        "scripts/build_log.sh": "83c98d08c85a96b0b46246c14f3ffbe61370f5d184338455c6c288ddcf8df5de",
+        "scripts/check_db_quality.py": "fca99a149eb4689730b7d3a3314527a5716823fb5f19b6b79114f4949b726c36",
+        "scripts/find_databases.sh": "a56995c048b322bce45baf4482388a3cdf78dd59d562eca39e169c065f7f9b18",
+        "scripts/generate_suite.sh": "489516c52155c2061ec2a53d8190ebe474f4bdcb53ddc53b1216dc72ff7b1d9f",
+        "scripts/pyproject.toml": "c78fce8eeb7d91895dfc44296bdf547bcf77a156c8c057ae5238032883dfa41b",
+        "scripts/test_build_log.py": "3d58186d066d0ebf8117f89dfb03d49a8db8907e43cb013bd51b7669aa478f2d",
+        "scripts/test_build_mode_claims.py": "eeddedd49a2aa33790425f828c808a0504fab66a635c7902878cac2a292db89e",
+        "scripts/test_check_db_quality.py": "842c78079bb0a033f7e3ec0d2608ac5913906c87e96132e85fb38577eb170c29",
+        "scripts/test_find_databases.py": "eb9895c35f94ccb334997b296774dc36c5997ce520acb606bfd83b0934d4982a",
+        "scripts/test_generation_scripts.py": "9b092f2c0ebf630f21276214dc05b72b681a5c3e5e26816621e028d880cf2feb",
+        "scripts/test_script_flags.py": "7aa9ca403051f4bd7690ee4ce46b3d9e16050119a24b4eb2858653e489c7edeb",
+        "scripts/test_section_pointers.py": "46aa000803005d5e3328b4c028b3431f67c7105997bddd15aa361a3e2511695c",
+        "scripts/test_shell_blocks.py": "bf800714b9bee72292d74ac0c80acd47c00e6bb7e2624731e8b30a82c840358e",
+        "scripts/test_suite_templates.py": "94028929d16a3bbcdcc4b92b5f32bda396360cbbb34198c4f2405b3397957d5d",
+        "scripts/test_verify_query_suite.py": "21089b2b06407c6dcf43ff2bf44644b64ad4fd028713eadeafb92e8db8d5732d",
+        "scripts/verify_query_suite.py": "ad1bb120201c9af5ae199d3d36a727ba12d897162f817045e8a8006e691154f8",
+        "workflows/build-database.md": "06794bb67182303b0c81d30b3772531537d9f986b7b2cbe2a9ffa4b4f3e230ba",
+        "workflows/create-data-extensions.md": "f3643e4916e7586c7738c14f781e3919bce35129d75beb00812b963efbbc4673",
+        "workflows/run-analysis.md": "83b0e0bccdb7f9f3962022b4477bcc888a6728eebcd25495378a860da72930c6"
       },
       "dependencies": [
         "sarif-parsing"
@@ -283,7 +283,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -297,9 +297,9 @@
       "local_destination": "skills/coverage-analysis",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "6fbbc547517b069b55dee470c7474afe45c6a27a07e841f2f83637160f4c8bcf",
-        "agents/openai.yaml": "ed4df86dde55d2957e1792b75fbd33fea90543d34f0046cc4133973ef38e9cae",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb"
+        "SKILL.md": "9f71cfaffec44f159aa333924a25cdbe3eebd221cc7c0b0175fb93794d3ecacc",
+        "agents/openai.yaml": "8d2c04a218973d10ece0de787836ade740f6c6a72a5dbbe471c472e58912e72a",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05"
       },
       "dependencies": [],
       "compatibility_status": "COMPATIBLE_WITH_WARNINGS",
@@ -307,7 +307,7 @@
         "[coverage-analysis] Host-specific extension frontmatter key: 'type'"
       ],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED_WITH_WARNINGS"
     },
     {
@@ -327,7 +327,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -347,7 +347,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -367,7 +367,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -390,7 +390,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -429,7 +429,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -443,13 +443,13 @@
       "local_destination": "skills/diagramming-code",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "15313abe8ec90033517a642fe79f8b210d7b7ba1b8aa1ba104eab153982b18d0",
-        "agents/openai.yaml": "46e6b263432b399f8bfa66eb2dbcd4cfa98000a8769255194bc2fa1f08d93e47",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb",
-        "references/diagram-types.md": "5bf3fee32eb295ff6be1bc50d71b8c0f11880c5d7e14cd2551e14742dbecfcc6",
-        "references/mermaid-syntax.md": "361c4dbaffbd9328cead996fb7af58353b71e4a36306cbf3bb279d4de2a1e0f0",
-        "scripts/diagram.py": "b3a4bc9456039bd28fbb74c3dce70d01260f10982a0a6ecffb9ca83079aa6534",
-        "scripts/test_skill_commands.py": "e51fd1acb0891460feef0c2c005c9be1eac39465f22c61d08a1bebd9e7fa4bb6"
+        "SKILL.md": "1af57963c6d8c68eec1c360f3ee4cfec5be7c163a3c01c701f58a67980fff910",
+        "agents/openai.yaml": "109d4686a5c4b9b23d35d32902c78987947f95dc679da6451d73e6ca04359b61",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05",
+        "references/diagram-types.md": "f87a59e21779510920fe3b76c1f4d17f0776a24fed0193f836e982b622394e73",
+        "references/mermaid-syntax.md": "5932e0ecb7cfa4d49e5fa54af723880eeecdf1a9419e87ff05ec7021270b53b4",
+        "scripts/diagram.py": "a619c23ecaaa73f3acf6205b088c70b22a92b065beb35ca0aa3308efa36a3682",
+        "scripts/test_skill_commands.py": "bd8d726b9b2b4aca7299be81c76b0961ccc9adacb3a96e2d4f13c9b59b769670"
       },
       "dependencies": [
         "trailmark"
@@ -457,7 +457,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -471,19 +471,19 @@
       "local_destination": "skills/differential-review",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "dfdfebb578c6faae1086ec3183fd737e02a225d413185eb705b2e31fd5db9efe",
-        "adversarial.md": "b2958140e37cf445c42a18b4a9e209af155dd4c251f6017db406e3b33b5be2ca",
-        "methodology.md": "1ac704083312e2f440f9e368f65564d86d5b1699d55e703be26357ca78f67fa8",
-        "patterns.md": "c5b97894724659678f04a02c890c10f3d98eaa76c37c7dd8451eef398bd606e7",
-        "reporting.md": "73d250e8391d8ee0af403ac348ac1d588bdb3b3f8c5df115987c8e6ddd32e446",
-        "agents/openai.yaml": "28634eb753d77199ad9be9106b490162da5151ab4d0bca8ed999609de951b56d",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb"
+        "SKILL.md": "f9af6a8193fc1a9f8ca3c54bb8d19095a5f20c9472ca6d014488bbde50b67da0",
+        "adversarial.md": "3cb823f38c6e551cbcf5f72325d2bb219dacdad774072519c31d50d92db19800",
+        "methodology.md": "16b335d24cf2145e3dc4a37f50056550d29db2efa20e6df78fec95ec1e6fb0b4",
+        "patterns.md": "52abb18abbc73502a3d3b2f36a7a035adc1db40fd812d1d5424cf065036a06e9",
+        "reporting.md": "0016876dc6f158e926448bff1b6f634796757c7afe09dff177cfe30250724fc4",
+        "agents/openai.yaml": "0279d56f88dc1a04d4b1941a25fa7672912a3ceb0557b13c38d069908b30ae61",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05"
       },
       "dependencies": [],
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -503,7 +503,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -523,7 +523,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -547,7 +547,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -567,7 +567,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -581,15 +581,15 @@
       "local_destination": "skills/fp-check",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "d207c410783445bafc96bf6bc3221f02babbb80bfc7d021ffc9f97c8c06707de",
-        "agents/openai.yaml": "bf30f881e5a40c5852a8bf67957db31b810dd0adcb3ff6f83e22800b635054d5",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb",
-        "references/bug-class-verification.md": "924154d1ea002ebada882b405023a213397cd5749d04f172129a02b16d819de2",
-        "references/deep-verification.md": "788dd1e85afbcb71970a589a8602cf14ed35faa32fac108264cabd4316257c26",
-        "references/evidence-templates.md": "fe68ca5e1698e12aad4f41983fed3f3c921bfca1ebb931350a97e00a33068d61",
-        "references/false-positive-patterns.md": "77f5a3dcc846046401c5b36d9487ffe4c538cb6ac3382bb5a3ea127bb9844fab",
-        "references/gate-reviews.md": "1717aea3e52a036d370af496dd9f63d9f53f5eaeafe6648b7080ff55fc74de96",
-        "references/standard-verification.md": "41298a3d29b23a9ee4167ce8318ba40b2d95e40573d55a0b35605c14ca2538cf"
+        "SKILL.md": "129223b79b8cb1e7c289c90cbe4ba288d9b210e318a0d1464f319e30329481b3",
+        "agents/openai.yaml": "7c0420b00c25c4d1ab70497fbacd47e6687d9310d1ede4d11c285d3a0c7fc309",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05",
+        "references/bug-class-verification.md": "b687b0fddb945354175b653a86653087110717ffe21f0bb6b8ce95535643fdde",
+        "references/deep-verification.md": "653ee21c3ab73f8ca6aa0a7c8e51a9195c90bcfa76533cb966c41d16baa52ffa",
+        "references/evidence-templates.md": "340346b9c6b3b43aa7edc71ff09351c910bc8aefec62647d2284bdf637a59e3d",
+        "references/false-positive-patterns.md": "868c4e3f794c95a11c177ff4999c30eb71ebafcbc0e30ab826761b0d17b17a7e",
+        "references/gate-reviews.md": "de4fd3680496b6f622b25dd5d8459eee1fe95e2cf61aa533c5ff86c548d6acc9",
+        "references/standard-verification.md": "09032334d472b0fd796fc13f6d95cf6f0ae98cce34f1aa8dbd0c3fdce2854710"
       },
       "dependencies": [
         "hooks omitted (Claude-only)"
@@ -597,7 +597,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -611,9 +611,9 @@
       "local_destination": "skills/fuzzing-dictionary",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "3d87e3a584fa674a91833fe8eb95e5984967483c8e7a545e0ec1e7ee80862980",
-        "agents/openai.yaml": "32c8551df13ec4dc42c62bdff8f9b5f276b3b9c72ebce6d3f2524e5a93528d58",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb"
+        "SKILL.md": "b71fa7cab36ca466647123efa07c665c1968661f6d5060d9ac0cbb7f7599f7e0",
+        "agents/openai.yaml": "97e12eb1aab9cb4196c5b3a3bc603094563c4898996479acf48d0dacb014ea3b",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05"
       },
       "dependencies": [],
       "compatibility_status": "COMPATIBLE_WITH_WARNINGS",
@@ -621,7 +621,7 @@
         "[fuzzing-dictionary] Host-specific extension frontmatter key: 'type'"
       ],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED_WITH_WARNINGS"
     },
     {
@@ -635,9 +635,9 @@
       "local_destination": "skills/fuzzing-obstacles",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "cc4e72a197f2b93a51326ce8f2851c3b4a8a625c83b74f495a51a34bc2f850b1",
-        "agents/openai.yaml": "4d878eab6fe20a1008d98c6706803ee13c59c4885261369a9671ae5d66468ff8",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb"
+        "SKILL.md": "7d77500c3e0a2db1ce5fd5dbb0559b802a621c63110dd8fd4664f0bf1634a3b2",
+        "agents/openai.yaml": "b7ccf5d1b51aec804c999c16c957fcd9178b63b8e45515a8706f15d19878616a",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05"
       },
       "dependencies": [],
       "compatibility_status": "COMPATIBLE_WITH_WARNINGS",
@@ -645,7 +645,7 @@
         "[fuzzing-obstacles] Host-specific extension frontmatter key: 'type'"
       ],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED_WITH_WARNINGS"
     },
     {
@@ -669,7 +669,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -694,7 +694,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -708,12 +708,12 @@
       "local_destination": "skills/graph-evolution",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "6f990b432fbb0d0d7fc261af62357049629a65fd6a6a523178acad470810fadd",
-        "agents/openai.yaml": "04e0152451fd974f682b3b8126760a0ac6f66109efe65625034825313c5003f2",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb",
-        "references/evolution-metrics.md": "06d04ff8a57a8d8caa2e2fa993948301fbdac5f4fb870496eca09cfa8080c223",
-        "references/report-format.md": "df790ea47ef52272422d2439ce7eaccb280aab38c5a033d0e59941eacbad0009",
-        "scripts/graph_diff.py": "2dc978b97b87bf073c1e60e8b3ea9281aca64deaf2717f02985ede9d1ff761a9"
+        "SKILL.md": "009055f8ad529fd9fa3bfe58c510fae79cf81d8b3d16b31b27a86ec248797618",
+        "agents/openai.yaml": "c375b9f387a9414e9710b24c1ac136d19d26975bb1cb7a48ab1364aa62a5b0b4",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05",
+        "references/evolution-metrics.md": "ec26ea932290be3490227025705296126e446743a64b604e11f7a50fd649f722",
+        "references/report-format.md": "cc44977216b7e90075c6fca845b630d7156e72d88f1234fa3f0026d367d1a0db",
+        "scripts/graph_diff.py": "4cb00ee257d45e464e7679f654261791b3b21f2c92f7887e5b306b1de62faa55"
       },
       "dependencies": [
         "trailmark"
@@ -721,7 +721,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -735,20 +735,20 @@
       "local_destination": "skills/modern-python",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "7e41e5f434ce30f512b64fafb23b5bd04f0bc064868641e6fb3773732fdb65a5",
-        "agents/openai.yaml": "4fc2fb7325c68b4cf2dd229c9f47befb7528f6197d9d4505b928bb9276f1e0d8",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb",
-        "references/dependabot.md": "b9dd0267a36e30f73799d31ab3a74beddeba42fb323098cdbaa2e63da8c188e7",
-        "references/migration-checklist.md": "3bf920050966a312adf03e1bb8cb6f7e60def7dae3b3857d49355fd0f46e5fe3",
-        "references/pep723-scripts.md": "b779b1668aeee64dac4fd00310d1e63a4ad3699a4be495249438732b9856c489",
-        "references/prek.md": "147813943b3b77c1d5f065326a6bff066381aa5fc2e0daddb0ea1dea313d72c8",
-        "references/pyproject.md": "7a0f44e5384e6a84ec4c334820c4a740d904e117ad4bb6faa41495c8c6392b17",
-        "references/ruff-config.md": "7db18772f9ca136367bb917ba89d9021b154c828ca89ceec000691ca239748e3",
-        "references/security-setup.md": "06cc283a8c8a7b7b1436872963e589980e9aea9061575cf254bf5142012eb41d",
-        "references/testing.md": "a09fb4c1f01931fef919f24be0cd8555b022f3565655f62bc4f096dad7e89f2e",
-        "references/uv-commands.md": "24c4f9380e6185739147705769a9cc16954028f6e6c642107c2aca18d6ced971",
-        "templates/dependabot.yml": "4b8fde8e1bc4eacf15f3e8d0d2c1c8429cb3efc795de1061447ed59ddffe0d98",
-        "templates/pre-commit-config.yaml": "b3e42a92c58b9c28c49dc71c9eac1f2f84ee191ac4628fb3d0c7e81bb2174cac"
+        "SKILL.md": "ef774b925eb1d1fc12e4f5ddc3f5ad925ecd795315827447228c70cc44c6170c",
+        "agents/openai.yaml": "f56c544187af5bd3c76f1cd082619644090ab7b6d8abe77d4d3115d39dced5c1",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05",
+        "references/dependabot.md": "d3678e32472305c0ef136bca99b26c3f75554d63675930e396f26a91a97451ad",
+        "references/migration-checklist.md": "58c947e6200a91f350c9adc898af7fc6263fda41d36ae81ffd4dd923b3a1015e",
+        "references/pep723-scripts.md": "c348b136613a4fed8f623d6013c0c6413d2c24f2973b2e5f85b80ecc68646045",
+        "references/prek.md": "4be1c181c71aab64ba58573242a1c451d576a5c61ceeb400bb5827f4e1f9532a",
+        "references/pyproject.md": "aec906835ec687024700d31e5c146baaabc9524129384304857b3aa81809401b",
+        "references/ruff-config.md": "8d247862f1beaf76816ed6775f5a0c8dc96d74c7f2b71bbf1aaedc4937373b17",
+        "references/security-setup.md": "32d6754a87d5006f923706d10446cc617cb22d36cfc30b55d39bd7f4c61d864c",
+        "references/testing.md": "82e36068fbf28a9615d3c96e5d946e304ce8f89ae1ba7475d20934501d55b0d9",
+        "references/uv-commands.md": "348cd69e8c780a0c7d54a2fac3c2956c7efe5630229782753da1685416672cdc",
+        "templates/dependabot.yml": "a85ede8ff9cc3a2f63cb1fba24e65c36a5885ecc95722af15157dc5258f28a12",
+        "templates/pre-commit-config.yaml": "18efd067e75cba5fc71705c2f90c548a03c3cded4cd2a7f9b4a1d617e115db0d"
       },
       "dependencies": [
         "hooks/shims omitted (unreviewed bash shims)"
@@ -756,7 +756,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -770,24 +770,24 @@
       "local_destination": "skills/mutation-testing",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "d32d3b2a42856acc1dfc404ba0cc67e1846cadc268b83a8b050cdc9b0bb708be",
-        "agents/openai.yaml": "2db17320db191eb1453856bc177e4efae493470caf518f79ae5eda04617f1f36",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb",
-        "references/blockchain-patterns.md": "f7e517065f544a7ec1e2a381519e3d2b7e565ff43d8a0380ac227b8a033aac86",
-        "references/equivalent-mutants.md": "17a057302fd2882089b733f36e871ab87ebcc6cb8d10d8711ef742712594b8d6",
-        "references/input-formats.md": "88514814d1ded27f867e15c12b91ee0faee0307e221d30fff1c7fd43796ccb78",
-        "references/optimization-strategies.md": "9e766ea0db4d1f84eae639e0d5ed7be68880fbf8f784ad25c65820843869fe46",
-        "references/report-template.md": "f69737978730ac224b20568478a11247c9c6922e504cc8dc43dc69d0bfb9654f",
-        "references/severity-classification.md": "f5196101958159735c3cc29347ae4580f9f813603f5bd5582ca73d9792e351b9",
-        "workflows/analyzing-results.md": "d8ef18031324cc9cdf5a0a410ca23fcf66c1ea2610d9d3705ea5d902e1932214",
-        "workflows/bug-hunter.md": "4643a372a67d3029ca6d898c3a8eb6a46d32fc4304d984962837bc9e779e821f",
-        "workflows/configuration.md": "54f75aedd2efe4470b5e9b56e646866663181ce243c26ef92c52216224ec9410"
+        "SKILL.md": "20e6ee2b6cec91bad7572dea966b5fce1e50f9ef8d4bf2e4ba69ac9b679792ff",
+        "agents/openai.yaml": "8e1026b33d8154171e7653b206f382caf2b3ae655890fe290a16a28eca4b9fba",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05",
+        "references/blockchain-patterns.md": "8e556f661dfaa88792eee7c0593bef586b02ce7502f2167cc104e83dfcf967c0",
+        "references/equivalent-mutants.md": "ff4e959ec429133b61010892b213c2fd2a2a2b1b4e7d5424e52fc51f909c3e26",
+        "references/input-formats.md": "59107dd286158a4bfbb486f60640053cc8b249948cb6b8bf5bbf19e59270c06c",
+        "references/optimization-strategies.md": "3dda9d912cee153b7340b243cf8823a28b66c03aa34f5516790232075e276614",
+        "references/report-template.md": "6cf4e3b89d5cc3e5be380a4429d68f6796c8d57387a080f5c67f76bfff2c086e",
+        "references/severity-classification.md": "7fe0c245c4599c25fed53f29e5c7048f24e00cba5e5e62eff9ae92728b163b5c",
+        "workflows/analyzing-results.md": "e3e17d2e66cf0dbaa359c051a00540dcdca86a4c5a18147b8268aed03fccd3f7",
+        "workflows/bug-hunter.md": "db4274ed9634cbe7aadef295d594ad15d163f57e6c66a896a20d80827f791a47",
+        "workflows/configuration.md": "f5651cd506c9eb843d25a5e468549c3f417370d9b635b779461549e4083224b0"
       },
       "dependencies": [],
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -801,23 +801,23 @@
       "local_destination": "skills/open-sourcing",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "ccad5a0b737d26d0d9abd47641a94ad3f5183a49a4a27f50ed319e7404ab145f",
-        "references/c-cpp.md": "33722e866e6a86b5315ce56808e02d329e753d6342b5089d72c47ef2b89b72c4",
-        "references/go.md": "3acd30ab5016de8e35e1d2acfc2b9d2ac8dc5bc205f2fb3f6b9d3db94af81349",
-        "references/javascript.md": "47e29f8290da6de1a934cb29a1583c6927a2f13957ac8382dbb6fe1d440b5f8f",
-        "references/licensing.md": "0c0e1a46092a1fe5c48daa12abf28302a3c7d496312e423ba65867802fad7fd7",
-        "references/python.md": "f293964582912aa3cfaa89eb4eeb49956f453b9f13c699b40f7bc1bb298c0058",
-        "references/ruby.md": "4be0efea505991430891ae55844e23317c9142f9488b4625f3be73cfd1b6b0d5",
-        "references/rust.md": "a68997997cfc607d6b6100faff6a398d9cbd4d49ab6e8c3a8e99e1166f322359",
-        "references/trailofbits.md": "0d8ffa1dec2f5bd1787438be0b824bebaecee72f6a2bb8ff14162f0fd71b92e6",
-        "scripts/check_readiness.sh": "c604c1c9c3eaddbed29e5c074576fab02b5f98f78b4605286cad2a342fae2083",
-        "scripts/detect_org.sh": "227395a2b290ab81d6a01e76ce047ed04397bcf285024d277ec29e4bd6935fcc"
+        "SKILL.md": "da8d876edfc13f234cb88a2531da86a5e37d417d63d5c4b174ad18b6a20e0c53",
+        "references/c-cpp.md": "5ed6e8fbd5cb84e8fef35fd796b86dd9dfc7b237de682a9d99270a8861bac2e5",
+        "references/go.md": "ebbf308893bdf4630b63b96abc4351f879aeeeacb68c0e838564f8ccd0f34a38",
+        "references/javascript.md": "690f9317588cd3613af31df4e7d01f37ef1dede015cdfe3d9296cbbe083da2b6",
+        "references/licensing.md": "c520acae25b07eec233af5a7f8c799a5b7755c102c6e5f2d8fbb5538807647d5",
+        "references/python.md": "464a91db0a02d1bb9ec731b6e6a7deebc54a3ad7ea0432bb81e82ec381fa9b03",
+        "references/ruby.md": "da9744fed9bcfaae5bff7a3bd33889053224120392c0443d868e199b27c2a03b",
+        "references/rust.md": "6bc26b2a6d3f201ee39b05f9b0292d06345b51dd3eab424247bf14e58e8dd9c0",
+        "references/trailofbits.md": "5e2aeb7382f0dad52d94a67f0f0a13a998cc5502190bc8a2207554ab3b0c6b7b",
+        "scripts/check_readiness.sh": "19c3eab5f1f158a06ef9a9f56d2dd53e26443b79f64665a865a494baa4174ff4",
+        "scripts/detect_org.sh": "79d4de769a6f6422be017b7978d95c274fff131d929d74ec0524f2bd971e9bcf"
       },
       "dependencies": [],
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -831,17 +831,17 @@
       "local_destination": "skills/post-patch-validation",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "fbcf8a9e77502ea86823d7ae9e7c71d3ce8e0e1750f0a89a8792fd0ca87a175e",
-        "agents/openai.yaml": "2adf549e706360ad440b3d99b87a67f3b404ddfdb7254ce008d8e5975f92be22",
-        "references/evidence-model.md": "d54b0d2be399d1b7f2c8d129fe4675a216a8a2dcb889d35562e7bd11284a7d3a",
-        "scripts/post_patch_validation.py": "135c850af3598591c270f8d430ec0766d29d5b9d0bd98715243e7df1773f5b13",
-        "scripts/pyproject.toml": "7ae5467b466135eb862598bc939805b2f73234d6b9816b180d0e7c5af02f9cfb"
+        "SKILL.md": "33b604f4d7d62eab393d710edb98b18505fcbe079c07c9428daa018f29439b54",
+        "agents/openai.yaml": "26b1a313e35f8d0e585a01f4922baac69c57d3f8364db2fce853e81465c1aed2",
+        "references/evidence-model.md": "450175cb31b9d256c5783627bb7a708a9630f71eb5053fa8035f0daedfa9b7f1",
+        "scripts/post_patch_validation.py": "4f3e0d4c8557d8632ea998e634fc6bd18a932ecabb94ceba8c51045a795decf3",
+        "scripts/pyproject.toml": "81c10874ac5fd399c479b31a3c13713a4608138caad1ef61161ba139643ec02b"
       },
       "dependencies": [],
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -855,15 +855,15 @@
       "local_destination": "skills/property-based-testing",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "README.md": "3a06b8efcc56e5b2d88c4d8d965433c4c06da9c45592c1870173d117c17b0318",
-        "SKILL.md": "70965d420dd6d4324562ffb8eaef6df9881851701688d6b1f5a7aa404cb449f7",
-        "agents/openai.yaml": "2c854e2d9e112a0eec53e9b7abc891d5830a8dbe72ead5140a0147afe3392500",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb",
-        "references/generating.md": "48002c077546f736ab4fdc0bc1b3168801d3b0d5ea5f3c092917b4e1525b5ddf",
-        "references/interpreting-failures.md": "979dfc10ff760a56ae414aa8a5af062de62de7fc2c9350e05791384722c588dd",
-        "references/libraries.md": "38d60f1e03ad21c8b82dce8eab348fbe2f0ca4696bdc7f39f51a7aaecb507aa9",
-        "references/refactoring.md": "97226386484b0f063dbfce35c7567b8b214b1363d7f9198571fbe33380afe286",
-        "references/reviewing.md": "97ae11723f090d08c6575d26c6a7709404b68849d52123e5a83a63a1336a3022"
+        "README.md": "ffbe30eec09cc64fb1eae836b07ca1d82939bda3f1e6f0dceadcdd78793a3112",
+        "SKILL.md": "9448cacb65c6237a7c22dc59602667177ecae405524079ae9ff92240590b995a",
+        "agents/openai.yaml": "51d635deefa254d8cdf6dc56450851b6ec9545cd37f88a4eb4035cf3f2262fff",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05",
+        "references/generating.md": "c0e72dfc89babe3c32de718b81b94044362c85e776d7475e950dfeaab78bb58e",
+        "references/interpreting-failures.md": "dbae7db8773712ba03268a3d56ea5aa6720af0650a5189580bfd88aa2edc3f9a",
+        "references/libraries.md": "f7218acf8e668130ef3048983472579d04e12030c5401926f666363e5f69c686",
+        "references/refactoring.md": "6eb5c206f575704791f089608bb06e41d6eed91b9d3c7fb27912f969aed07a18",
+        "references/reviewing.md": "110b08118a1e7b1a2566def6e9d2a0bf43fc2deefce857d2ce3b4382b07bc774"
       },
       "dependencies": [],
       "compatibility_status": "COMPATIBLE_WITH_WARNINGS",
@@ -871,7 +871,7 @@
         "[property-based-testing] Host-specific extension frontmatter key: 'effort'"
       ],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED_WITH_WARNINGS"
     },
     {
@@ -901,7 +901,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -951,7 +951,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -971,7 +971,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -992,7 +992,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1006,20 +1006,20 @@
       "local_destination": "skills/sarif-parsing",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "58dbe99453da3ca441d71b981558c2be1b4582d6670f3562e739f33285afc30f",
-        "agents/openai.yaml": "c66d1c333203c07515409baa745207393ed9a46fc8eb5b75d0724d4639ae1b36",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb",
-        "resources/jq-queries.md": "505c80370e18542e10d5e1b12ad77c0081d397295e47a7a276d023e115a66b0d",
-        "resources/sarif_helpers.py": "1d83e04ccef8b02b20b7adfe3f5ef707d37f931330510b2141995c7884d303a8",
-        "resources/test_sarif_helpers.py": "c17fcf2c67b64f6e8ff41b84f9c5d6eddc532a3c0292aa0b1da2bfecfde329cc",
-        "resources/fixtures/codeql-no-level.sarif": "69530a06a85e4f2e195a4e28e517b79a6c7de66bfd21c2bebb82f104371ae999",
-        "resources/fixtures/levels-on-results.sarif": "075e74e7d76021780edfb144f55aaeef8c3915a59617ec5990a3c55292ae9bc3"
+        "SKILL.md": "cc5f008f40ffb8a1ae03ebd32d7234de43e828293955a0bc251b76ba249554fa",
+        "agents/openai.yaml": "6385b46a44aad5b114744dbc2055ce3f6456c0e822b92a7a6c6870f2a248014e",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05",
+        "resources/jq-queries.md": "f44ec4e219c93504ec69fdeb2c60668ee3934585e5565fffdaa43f6b224b5d6a",
+        "resources/sarif_helpers.py": "06d8e63849bd2b93baf31b23a33550447eed2ac457c2687f173933039e5ad247",
+        "resources/test_sarif_helpers.py": "5efc4e50f3dbd81ea223049b1892653a46bce0c273904d0b04e43e449343fe17",
+        "resources/fixtures/codeql-no-level.sarif": "edc92b09e4d8b1247ec87f081c68caa1843d8407063508ad33aab13327ba386a",
+        "resources/fixtures/levels-on-results.sarif": "625e8175a3c68d0d11f7e4c14095dddff5056d52a539e3153180cdb37ce50c6b"
       },
       "dependencies": [],
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1042,7 +1042,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1067,7 +1067,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1081,15 +1081,15 @@
       "local_destination": "skills/semgrep",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "578a7374820a448d033017769ba1ae1c7525ccd25c1557d3df86f333335d4e04",
-        "agents/openai.yaml": "d9db7a86115f8e80f2b7d0fb9a6dc4112b3d0ea77134bcf2d5387a7a95d79edb",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb",
-        "references/rulesets.md": "d51d0aa372cb781fcb9943088c828a94f53a608cd55775b4b75dab322d3a8228",
-        "references/scan-modes.md": "30e395176fab8eb6f818bae914b5cf0c6e493c2f9dd57aaaf20141320ba272c5",
-        "scripts/merge_sarif.py": "cbce6125f446dd07e6056dc2d2371bfd71cd8663a84fbe50fdd4aaebb1d735a3",
-        "scripts/run-scans.sh": "c5031c7ff571f16d47ef3641f8a5a147d3db6617b4a0827c825364ae12279e11",
-        "scripts/test_merge_sarif.py": "854c37e5222824532193cf22c0a1d3a9e70579713845d787f68dd861078348a6",
-        "workflows/scan-workflow.md": "4f4ddf9483ddad53e75690e9be581ef048a742f7c607a6ab5857b78790264b6d"
+        "SKILL.md": "52162605593f871cf45f48f9cf00b7c2d7e0759ccb7507981088442b7cc5d76c",
+        "agents/openai.yaml": "b200a52900687f8176cb5d8230a29e5e80c8317337efcdcf87754e892129cd89",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05",
+        "references/rulesets.md": "e641bf7b2f32cd81b2623759f72a560dd96f6747f1295157f2984fe8ebac3f74",
+        "references/scan-modes.md": "99ed0ffb9e9ee68bcb175da469f1310f28f96e356c69c65918a0afc430027d3d",
+        "scripts/merge_sarif.py": "8b6094e18a0e4d36250c72c81903edac914552df7eb2a7eebd1ac449d105f7ba",
+        "scripts/run-scans.sh": "ac3d815dbd5cdfa0419596411058378ab659bd243c7dc87495114e773aa40347",
+        "scripts/test_merge_sarif.py": "8f235bface6ff37f813c1a44b2a6c2edf273cd548b95b770c362f0a443473c75",
+        "workflows/scan-workflow.md": "ddb630d34a51a749157140d71fd05044b09301352126f2c169a3119d5eb1d1a4"
       },
       "dependencies": [
         "sarif-parsing"
@@ -1097,7 +1097,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1111,11 +1111,11 @@
       "local_destination": "skills/semgrep-rule-creator",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "5cbf89c3c5aa76067c229dc1feb532909398b1d8b3add9df9a7a6872617f4d3c",
-        "agents/openai.yaml": "bff5b84441639119843f2c79ba1e9a47051ef285f3a10d881be3c74f0d47f7d2",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb",
-        "references/quick-reference.md": "571e3e229383eafac718fe6b9d92e93d8389dd0a8398ef53f20c521643880b3c",
-        "references/workflow.md": "04b3ce8de2c0cda327a242b5bc1e2a3c6d384467d75447b4f9ef7399f9dd7514"
+        "SKILL.md": "6ca2e3b8520ed20af1b0879b7cab318832fcbe89c19c17a9fa347a45a9f28913",
+        "agents/openai.yaml": "d904505164405f5801244963a494e4c16072e9b0c0ee64235e45d725cfb66a62",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05",
+        "references/quick-reference.md": "3e87f6e87b7cab07578037c6db1fb7d7cb57be03bbccc793c043720a8c3a435e",
+        "references/workflow.md": "3dab347aa2e2c78b5a7a94ebb0d73d92dcb5c7df87d60ea9ee8f2671eba1c7b9"
       },
       "dependencies": [
         "semgrep"
@@ -1123,7 +1123,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1137,12 +1137,12 @@
       "local_destination": "skills/semgrep-rule-variant-creator",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "44dac93db8782593309c149b36b69de22baf93bef84ef4524638c7ec7568c7be",
-        "agents/openai.yaml": "30f9dd30d0727b89f37b97278db2cd363d49e7d800e6d9877a160360a243fb64",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb",
-        "references/applicability-analysis.md": "43b82a0e5b124d2226b175782c27f888f78ef0f8b0d7996ce97042d79e09f8ef",
-        "references/language-syntax-guide.md": "b23267df850b80fe178733095e8da21b9d0898764aa337d285e73d71e451a056",
-        "references/workflow.md": "fe0fe009de2ad9fbe12dca45f83a9a7afd14ae26a466c2598b5e6cadd12bfccf"
+        "SKILL.md": "a109645b5cc9577adee97e9446b1d99c9472847216b6c81b561ed44923b20bc3",
+        "agents/openai.yaml": "67496c2a340c9990d71bb8c757485508aac73e9a7f9af8351d14f936ea0bbd71",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05",
+        "references/applicability-analysis.md": "6908d64fe2e2d84a19ee838a2764b14473ab843d073af3d68961c22e2ecfc7ac",
+        "references/language-syntax-guide.md": "ea5d36318718caf999e3f259878b821e2a2722d178751ac5e584a26e5a66a31d",
+        "references/workflow.md": "dcf5cf90e3d4a31e6f83c0f07871d08777b64c17533f30307361577813b30071"
       },
       "dependencies": [
         "semgrep-rule-creator",
@@ -1151,7 +1151,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1165,31 +1165,31 @@
       "local_destination": "skills/sharp-edges",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "3e2d2c7137a4c2920b8c6ba966599cb023bd9cd2897f2444fe1027ef49f68fa4",
-        "agents/openai.yaml": "b530d19ecb47d36430616720ee1a659cde90b07410d56dae60ec6a43fa0b54a0",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb",
-        "references/auth-patterns.md": "82c8a34b333569b7a959b1c89588f7f4f35694791e94c2572785347f0f684c15",
-        "references/case-studies.md": "c37a26a9ef07b5a2f8d05ad2aab200c6c3edcb0b4092150b44d06ac7c40a29f5",
-        "references/config-patterns.md": "a083a3d8a04dc6c1758fc9ba069df388525c67c46d562ae47e3d99dd47228961",
-        "references/crypto-apis.md": "68ce266af1344f46de3ac2b21db7c3e8e9193dc6edb23ef723cbed9aa5439fa7",
-        "references/lang-c.md": "a20e264fbd276ce69706b89540bac5caeb0e4d058aff0028fb765a979bbaf8d2",
-        "references/lang-csharp.md": "e5d27a9b5c224455679b55873c6d5529ea9e85483a064fa0f22be64523240eb3",
-        "references/lang-go.md": "0f7b5041258db8dffe4e32ba874fbd12f20e4cc034089a6cef3f87906d9f1912",
-        "references/lang-java.md": "d6933c64f24d3d74ef6dcd09b64212f0d20cd8165bc940a6996355f3c82f121d",
-        "references/lang-javascript.md": "150899651fd15a8705b82a3900de0f9b8eea7fd27903e0e7e972b8e3f60adedd",
-        "references/lang-kotlin.md": "1bfde8d81258d8378dfb8ba4bd8b8012e7fae75cf0c3e8ea39ec4b3c23313f5f",
-        "references/lang-php.md": "c0db9d912d800f82295fc2ec06021e5719a274ff210d9100b6ae2b36d96dd597",
-        "references/lang-python.md": "e3c9e39cd61943d8a50d0ec5b9a7c23c6cf4e0ac0f59355b3d33dc92a68277d4",
-        "references/lang-ruby.md": "8e02eefda7997c7ac3bab158da1d2b35be11111af04591ca447f0d73450a1e52",
-        "references/lang-rust.md": "40d2ca013920d2d7e6c49cba8ff22553781175f8065a978b4ceb6d6fde89205d",
-        "references/lang-swift.md": "c1a4ebb1c3d5a67029b389d7cfeceaa460e22e324dfce7d8806a517138d13b47",
-        "references/language-specific.md": "dda9c1fc177c23d6b94f2e0f525bcea326ca933bbb9c32f8c25fabfea9065b62"
+        "SKILL.md": "3b69a709c2f8f0cfcf57d40a3186e166f307865cc8ed924be4098e549a121e9c",
+        "agents/openai.yaml": "d18c31ffb600df69db714161add9a1fe1dca38011b52a0c8926d4d4d3fb1ea4f",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05",
+        "references/auth-patterns.md": "1fbf526ca1db7204f9ebb1bf4eb3c48c544676623d23e5d28e01f6f63c355be2",
+        "references/case-studies.md": "2e81a320728b4597bf84c490176d5bf212f1e6ba6f87aafba61ad1734de35332",
+        "references/config-patterns.md": "1d99f2716f7bef18efe71015ce0c56e0f4961c042faa503d796d6d4d1626fdc6",
+        "references/crypto-apis.md": "8baddc83a1f964d6d8b15678d60a37c93029c18dc162bd7c00895e585ff1a825",
+        "references/lang-c.md": "d077d711c73749c924eae81c06018b14bbf1ec9b93d71723c472b43df5d7d5ae",
+        "references/lang-csharp.md": "8fa9e93d36c0e1397b7ca81307163370fc43cf700215b7c6d7aa1b09fdb91fb4",
+        "references/lang-go.md": "839c0e7b4e3fa2f3b37c651e926aa59d69d20bfef5e67f569eedacf11354844d",
+        "references/lang-java.md": "3b93b6049f7e0e356a1ffebc0b4642f3cef315d90be45b63e15c8c4814f9ebeb",
+        "references/lang-javascript.md": "cf72f55d31318666942a8d1d64340befc3c4e7223afc2ca196e6a776ffa4c895",
+        "references/lang-kotlin.md": "c891148c10a4941c3396416a10ac64512eb3a9e13ea5eeaec3902da4b51501dd",
+        "references/lang-php.md": "7960d9773874cf06c5b470a5ca3ab406d896e66b71e713d809bc1ecfcab63485",
+        "references/lang-python.md": "36543becc25b4e3f41eaedcab62e9b204657e6742b8ac95e405bcd040d33bf03",
+        "references/lang-ruby.md": "d9ba749caaccb8a3bb39e2199b2062c0957cf48739218ba8022d49be5cba2088",
+        "references/lang-rust.md": "3d14993ea70b2b2df3fc0f388cbd1631470895c27ccbd9d764296d1da8f5b6ee",
+        "references/lang-swift.md": "a64ab8692db0f3e43526088c63c7fdcb7354d1b24e6fe7ca759aea3260890e04",
+        "references/language-specific.md": "4522b4a37cfd7d3aa689209dfd4569f3b39074bd1f5987a36a6e819f501141b6"
       },
       "dependencies": [],
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1203,30 +1203,30 @@
       "local_destination": "skills/skill-creator",
       "license": "Apache-2.0",
       "sha256_manifest": {
-        "LICENSE.txt": "52b223c318576d65c32f70cb745f31352730e9f4c2c2c2570a66ce700f4f5a64",
-        "SKILL.md": "e030e7685e26283b4a76f5202aa3ae8516fb41dde799be5ae8ea6393ec009fe9",
-        "agents/analyzer.md": "8ccce0d9755f7684277870e791ffb643b026d5dd4508e5c1bdc8dfec9e8532b5",
-        "agents/comparator.md": "ee90af43eb0dbe2fdadbb96d01f9776f387ed5c529ce083c22b8bec4e3ae10d3",
-        "agents/grader.md": "6ec1c6950fcafa3e00d5e845b2498c5ea3e8f7f012bd9c6abad25425f3ee619c",
-        "assets/eval_review.html": "2cc6071b35ac897b17cf0388ce240fd959396f35f95a1f7d3e74a248dd060d0f",
-        "eval-viewer/generate_review.py": "44d97a35be977331b13b04932927b3beb285862a173f0f15dd052d4f31de5c76",
-        "eval-viewer/viewer.html": "46abd4e19e482b4aeebea24b135c2d88fb122a63346dbeab7fcecd83828a826d",
-        "references/schemas.md": "5ef5fd3c1ac7baae965b5bda6b4f2cf6a191a2d712c7fef2a12dde84573b4833",
+        "LICENSE.txt": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+        "SKILL.md": "dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf",
+        "agents/analyzer.md": "bf68f4cac5a56c673a928c2e6d619586c5b93ea364026ab37547772cb45a663a",
+        "agents/comparator.md": "fe1fc9787c495d864c5d6eada47396478572325fde1b33a96d78bf4b849b7a3e",
+        "agents/grader.md": "57134da0c1a4eea33fbd74a1c9c44aa814f07d6bc64de303edb586f941e5d21a",
+        "assets/eval_review.html": "ce477dcc74dc1c0d1d3352646a79167b5a63634e936b1019160025065974e452",
+        "eval-viewer/generate_review.py": "fc9d1b9243fe5ab6012ebd579bd76d0035de1b79fd3b969de114defab26478fb",
+        "eval-viewer/viewer.html": "a53213426ee1100441d701a3a0d49cda7a842f992d2c36463f4d3cc0258575fa",
+        "references/schemas.md": "8e8876180a8989b406a4d3edddf875b04cdfd5805cc8616686d552b11ce4455f",
         "scripts/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "scripts/aggregate_benchmark.py": "16c5a53e4cbf55a679a42c244cba39cee463d99ce507ecc9fafc4cb4e0a133e0",
-        "scripts/generate_report.py": "d90ec4cfc2dd539564edd332880fb7561309a1f0097d082de88e3101d6c8031e",
-        "scripts/improve_description.py": "09425704c5717656fffd346ba075a390bb55d494dd1082bccd4fe2423117fa05",
-        "scripts/package_skill.py": "2cd9a9891844516fd30466eae30e4a9b9a199802522de3fb12f59a063fba58ab",
-        "scripts/quick_validate.py": "99f76b23da5882ccc9301890e4c31837e4a9262bd1a9a75dc729df0b12459d52",
-        "scripts/run_eval.py": "252ac58feedf233673d6a605661158db20806f724c7d1dd32c92ae316b24ef67",
-        "scripts/run_loop.py": "85b36782ec856e066257cf8e917606945e6df098428005e17f8d60a5b6789c29",
-        "scripts/utils.py": "b396f920bfbb422822427d800656ab125876e1e42ae242ed3c9380338f9d0833"
+        "scripts/aggregate_benchmark.py": "123ef128ea5ccc01a4b1ac212ef5567f21e9c13d3d240609780beeb3200c49aa",
+        "scripts/generate_report.py": "13df7118a3c50c83c4c3250a606d5f2b20b25a3d44cbc392b3d669ec75281453",
+        "scripts/improve_description.py": "87d864570220b699fac52da309d2d6efdb060647bfebc74f768128e646accf80",
+        "scripts/package_skill.py": "1a33059b0db1ef73375d46d513e5ea81369d2e8838c970597b0d52ddef8d1c0f",
+        "scripts/quick_validate.py": "67cf5703402013936c8fb75ad6a1afecd8841d45cc5e606b634eb05825fde365",
+        "scripts/run_eval.py": "43e3b8f80dbf69c343967ba77e268fae991d9fa3ed68b32a0ff02532cd48657f",
+        "scripts/run_loop.py": "7bd6f674203168520517eec94c55f493c0d154339b061b4d7c0f0dad187d0f21",
+        "scripts/utils.py": "3af8ae62c40c73ab712207436a0d9a981e845f25c5a7040229eb189cc8e45bb1"
       },
       "dependencies": [],
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1240,14 +1240,14 @@
       "local_destination": "skills/slicing-code-context",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "d2d88cc989c4f01d4ee67656934a04f606cd3476bc0ab04e6bcfc6b32c88b451",
-        "agents/openai.yaml": "dc681c56cb0efe7461ce7a09a8ae939086f54498018b3f9a18a98e17f9c461fb",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb",
-        "references/slice-packet.md": "1f7696df9b7b3fe3a28d68c58f5d46130699e468ef7ff71120788d05076989c3",
-        "scripts/build_slice_packet.py": "bba8684c112a1b134834a8b710a95242aadb8f940d41fe43799c6c1a919237e7",
-        "scripts/pyproject.toml": "dd18d3b2452e0a047f1c79cc15cde6334b65982c89740d8a47f2800e4f036786",
-        "scripts/test_build_slice_packet.py": "29650e60b70faf32ddb9517c0eb81dd49ef52a730b81d1c72581e42938b59c67",
-        "scripts/uv.lock": "ccd6583e74c1fcf05319b6f70eaaee90f0046b3f9f25259a1f9004217336d2c5"
+        "SKILL.md": "72ea4b2adc22f0c9d64b1f7846517fb285d8601e30a693126a4d3e133d0e97fe",
+        "agents/openai.yaml": "1be7b8d4175cd04bafdd84fa6257621b8c521736d9c2715a6f05fcf74f9cfd7b",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05",
+        "references/slice-packet.md": "43be7a29cc733b3e8fa643356cb9ff46c07b68f6d5f92e37b67134edef353ae7",
+        "scripts/build_slice_packet.py": "16f29d4dc4b2623e33cde9ecccc66528a15764acf8de3c8f321a84df3fe7a204",
+        "scripts/pyproject.toml": "4c9d630627b16e62b1061ce403ea2a7e3df0d761bac9994f1c0d2bfa4762365a",
+        "scripts/test_build_slice_packet.py": "4a29d1002e18bdf1c6b340947e8b3bb2c1be807adcadc17ba906cad8425709e7",
+        "scripts/uv.lock": "99611c9e1b15849ec2be04ebedbd13ebf5f4b98fe943ec7028de79d43420af3a"
       },
       "dependencies": [
         "trailmark"
@@ -1255,7 +1255,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1269,19 +1269,19 @@
       "local_destination": "skills/spec-to-code-compliance",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "5c4cff513a0ddd0ad0a82fd0bc4da375a4ad46dc0e8ca776a306ee6a29eb3830",
-        "agents/openai.yaml": "ea944467a8548ad630927724de4d9d6f14e411279b75341df45c126ccfd18b45",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb",
-        "resources/ANALYSIS_FORMAT.md": "c44907ec761d4b85e38488cd7a2e7346a327a788eb5f20afcb9f1a6ddb287f8d",
-        "resources/DIVERGENCE_RUBRIC.md": "ac9adfa1505f8da81e0afc716c326d2241b879b6073253a50b87e7d9bbce3f0a",
-        "resources/DOMAIN_NOTES.md": "bbfb1b38bd34b6cc15aa0dce7a706528e7e6c21764edd220376ade0a586edbd8",
-        "resources/WORKED_EXAMPLE.md": "82054cdb76d089f1e9e03b8b7f02fa9dc1fa76d8cb992d7ad88b14f47741c312"
+        "SKILL.md": "eb0d91b50a9c06f50baf8763d1e23566897b9fa3e7ffcf13134eee4e1ccaefe5",
+        "agents/openai.yaml": "419472a4c1f12fc061081e3ea1cb2f525776d17d0dc05e7a3c4a26d6a98099f0",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05",
+        "resources/ANALYSIS_FORMAT.md": "802674d5a0622fba7c32d1e480fd236f4bddcd2435841fcf48b17044d5d4d273",
+        "resources/DIVERGENCE_RUBRIC.md": "c7192803ae5c489501788ae5be56a5dd36b3f0b64f88982bf41f69a4245303f1",
+        "resources/DOMAIN_NOTES.md": "435459c75d21208ea73a6cda7dfc6910efc468a903f62e20f4837d5bd8b92c4a",
+        "resources/WORKED_EXAMPLE.md": "7b9ff43b20ba83e1ce934bc9161b14ce58617b65a9ae9c4583026dbf0299e927"
       },
       "dependencies": [],
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1316,7 +1316,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1330,25 +1330,25 @@
       "local_destination": "skills/supply-chain-risk-auditor",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "2616110471497c8e366930dca14864754d1b2972b72231a875eb57722426f578",
-        "agents/openai.yaml": "92c9c1197de587dbba31680af98563b6af6cbf3ba577e4f1a00c6e40e5dc100e",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb",
-        "scripts/collect.py": "bc4a1adb89ddacc9c0f774eeee5161a31f0bae584c5db662723830ed41a44e7e",
-        "scripts/model.py": "edc7744a68c9e98531fbddcdfc1a9c9736a3dafce4cfcffaeb982326aadfe32e",
-        "scripts/pyproject.toml": "ad18d34d05315e1f76a220c1faa5997f2043cdde0b5236028debc0d404a93003",
-        "scripts/render.py": "7da6ff020644af2e43e7b3d40fca959c0172bdf39e08f02fdd3907ca59ece07d",
-        "scripts/sources.py": "6a0175ad1846c1f52ba2ccc81c0b1e09f3b2d11e9f4ded94e507aa14b92e04cc",
-        "scripts/test_collect.py": "2f6eddb684644c0cd811de14bdfc888c396d37865acddbb81df581cf1d7482b0",
-        "scripts/test_model.py": "fb963b294584e7f438f0dd516aa6f70e84ee7c1b922fa221fd651e4aa3b853bf",
-        "scripts/test_render.py": "f1b55e75d1c0a7b9f1f2eca0d24bd09b9222292d436eab7968f5c269b2836ad3",
-        "scripts/test_sources.py": "80d3059cde3dd2798a95124e60d42fec934cdf47d32f8355a17bd3e72d7ee259",
-        "scripts/uv.lock": "a17420429deb3ce64c33b57b0073869d8659cbf38617f15261654e41686830da"
+        "SKILL.md": "a1254b7f8d3a1731a9a7e1f9cd6c67b59cf84ed6ef7c7fb455db9a14c528ceb4",
+        "agents/openai.yaml": "7d79ce0a77aaa1e2c72939b02b285b13a84d9da85ffb965a9d1489c358cd27ab",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05",
+        "scripts/collect.py": "fd75cffad628980a6da521b5d3a40fb5dd16c5bb9ad63a25245e5208d08abff7",
+        "scripts/model.py": "78a20954b76e81216991b57453ceddbdb867035a0d6993b98cfa05a7f8d008d3",
+        "scripts/pyproject.toml": "a79ec30039ce3bc90544b9d833f7edc128232821575736f659d2b2ca0a601f3b",
+        "scripts/render.py": "9d6091645c8a8edf5c50d24bd70ff881efa30b920d93b46ea1775ee2dd328bc7",
+        "scripts/sources.py": "4eb66952dca285b4790d1193b39f240e8015025ee054a215f4c696cbba2478e2",
+        "scripts/test_collect.py": "ea4f25bdab0add75d500b22ba5eb9f993d3695d974cd3f92b418f5cff07e00da",
+        "scripts/test_model.py": "92059fe937c50f1502d71df2ddc4f123e8e2647fc0f4f7b270727ef9a2004f5c",
+        "scripts/test_render.py": "319970fd010d6bf5fbf79b595e8fc918c5e74645b718f495f2479aef3ea8cc16",
+        "scripts/test_sources.py": "5c0a993d747e3ed29972272a18a14dd46b6f897bdfff7e147d0a9e9b4b4b6511",
+        "scripts/uv.lock": "99598cc397a42c945abbc9d839d1c61f1852f414660ce41e2e68bd9cdf664100"
       },
       "dependencies": [],
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1373,7 +1373,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1394,7 +1394,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1415,7 +1415,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1451,7 +1451,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1465,17 +1465,17 @@
       "local_destination": "skills/trailmark",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "220897ca7aae7a5eebdd62a9329a2ecc55e687a01368b3364b2419ab3584f963",
-        "agents/openai.yaml": "955ba5e5332e94be9ca878ae568ae305692ac3c355b02f086db955d09917fdb2",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb",
-        "references/preanalysis-passes.md": "ae5d0a86cbf0cf88c1fef4785415da6fddf2f7d5d1b3abca8d9f2f5a94c8df57",
-        "references/query-patterns.md": "60329347bb278854858a6821e6275cd8e689459aca0eb4c57e8dbf62f91ef254"
+        "SKILL.md": "616e2272ed39e077add3ee7cb55454aa297ce573f1600b09fab1010b27c6f1ae",
+        "agents/openai.yaml": "4acf4d48d583e25aa03c520fb4818e22dae86edf321a153e95b4be0cc9d7862f",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05",
+        "references/preanalysis-passes.md": "939cb7f9d0cd9d2d6d899b4c1e26625221b2f1c28a11b397844c338972fae5e5",
+        "references/query-patterns.md": "e8e651e753960804e1426b1bc73c0680e594a9905561eca5436e05d609cd4050"
       },
       "dependencies": [],
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1489,14 +1489,14 @@
       "local_destination": "skills/trailmark-finding-triage",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "033e2dabce10b5ae43070bb9ad4f0364833bd20455f8208f5715116f2d66ef64",
-        "agents/openai.yaml": "c474bf24c700b7b2b4600d1101edd392fa0425a0f18497150b591e8d1dd47021",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb",
-        "references/input-normalization.md": "3d77be666b8c54b5bc54789f0b1a08d76ef9dead369331a39b52fe750f4521fd",
-        "references/output-format.md": "b298422711dd64f938ce607f12b425ddbb4cce595c491d9a23b10e119858d6e2",
-        "references/query-recipes.md": "500f1d554bf1d69cd5da6e04eec4bfd56acb4d4c1f79f829fe8cecae10f80ae4",
-        "scripts/evidence_packet.py": "be4a0f02904adab27891af2a5cdb81411833751f9701cb95169bdfd8d80ffb63",
-        "scripts/test_evidence_packet.py": "5568615d7505e8abbbf710f960bc66a26aa064c6522a0de852e47a781b136b93"
+        "SKILL.md": "51c7b9346866b1350295e84fb1cf23f9efee523e67fc5d6cb49631b242ddb4f8",
+        "agents/openai.yaml": "39998c99587b2a460c46df319c9196bb1f0920431ad3a391aa8f50d6f75d6116",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05",
+        "references/input-normalization.md": "12ff637d5817f93db5c1b29f2ae6e0789cbf720e3c537576f4be035a02bca99c",
+        "references/output-format.md": "69deec7c2510445db418ec9f05a8c29eaee35d6bb94041167814b13b1c85a35d",
+        "references/query-recipes.md": "1f4ea3a9f3ef97a8b1f387f9c52888a15bcb4e111a84823370a6b593440b6f57",
+        "scripts/evidence_packet.py": "7dbd5cbd10bc34154468f6d9d25941c4b8d7b4612e967beb0d64b7241b3d8c70",
+        "scripts/test_evidence_packet.py": "5f268588bf83fcaab7e6ab67fb2089ed38db61e92efeef87e4c8fbc4bdaf9f89"
       },
       "dependencies": [
         "trailmark",
@@ -1505,7 +1505,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1519,12 +1519,12 @@
       "local_destination": "skills/trailmark-review-gate",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "2e9b86c617debdf95f1264f1f164ffd8053ef37a40ab5a34c093346b64b23a14",
-        "agents/openai.yaml": "b2a885e147fba1944021a147a8b356f3629a0dcf4fb5c30b6d609448ce9ad5ae",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb",
-        "references/gate-rules.md": "3aa53ec4fad6d839a597cc3a4f0daffa998ed92d4c9e4422c22607234c808ff4",
-        "references/output-format.md": "e33319c2f40176af7175b9d4d10111dad0d6c8ee26fd6375023eb0612277411f",
-        "references/review-integration.md": "ed01ef61066adb43f16b4e41e1dad135278a0cb23856879ff3523416c2e397e2"
+        "SKILL.md": "fad45861eca1e8fe7c44d20a178816e5fcfc2c00f01835ca8a1991dbd7241a9f",
+        "agents/openai.yaml": "20b033a8193ccdb317f5bb9e746aff50682b257e73d112246547af6c7fa97f95",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05",
+        "references/gate-rules.md": "dff93b5606f6c2bbae013299925f2f8a48d0349fdb3d7b6dae838241f6d6e9d2",
+        "references/output-format.md": "2d98fcb94cca3a73db481d123262653870a150e139ff29eec9d7905a94d9778f",
+        "references/review-integration.md": "13d13913029ec06fa489b294a932ba4e9900929ed4455649756a82e6ed80e146"
       },
       "dependencies": [
         "trailmark"
@@ -1532,7 +1532,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1546,9 +1546,9 @@
       "local_destination": "skills/trailmark-structural",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "e37011d44afee10c5e62a4156769383428dda991258a1ddfbfbdc0b41ad81054",
-        "agents/openai.yaml": "753cacd8e2cd6cfe9c6c90a59855c19c82b37b80d6fa80d82ea1d699b70f0fd7",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb"
+        "SKILL.md": "7716c9069a3f216f26c69d2324953824b9578b59e0f746accd66c236ebd0b50a",
+        "agents/openai.yaml": "63b5e1a1a66f8d653b5aeb9c049ea2d9678713892c5c95e223956da8995bbb66",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05"
       },
       "dependencies": [
         "trailmark"
@@ -1556,7 +1556,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1570,9 +1570,9 @@
       "local_destination": "skills/trailmark-summary",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "570139638b2555a877d0f2ef0e14dbbc836d716f7f40d7b502b28b18d802fc8e",
-        "agents/openai.yaml": "e05b042c13d1f6a4a06b7d0eac33f881d78cd10ce0ef5b8a77feb0bc669abd1f",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb"
+        "SKILL.md": "c6a6b5feb7bc3eda3b45140be8aa01f5a5c5c8cc2454918ad1da98080815bf48",
+        "agents/openai.yaml": "b2a69e67af8dc3a8ec4f6174dee885750a971022e02289ee280fad03db363779",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05"
       },
       "dependencies": [
         "trailmark"
@@ -1580,7 +1580,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1594,12 +1594,12 @@
       "local_destination": "skills/trailmark-variant-neighborhood",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "b0b523a6c4cae6deff42727726aa2c55e3b453a72d4bb5aca0bc4237b434a541",
-        "agents/openai.yaml": "e4d9cf0b183b051ddf6689a7e94b4b567586f69c36808270ac5a5ca3cf056eca",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb",
-        "references/neighborhood-patterns.md": "8f9e338127ca6ed86a1e4224eef26228a76bbfd00f11e4d2f6f0268551779fb8",
-        "references/output-format.md": "11ea1d8f40f83b0b17b3dda92c5a57933bd98be1bc5681467680c0db991531ff",
-        "references/ranking.md": "1430123baa10993d598f8c8d9f432d1f9857c40bd14c1c149374eba5cff720b8"
+        "SKILL.md": "e49b232b46dce59ea2fd68a1c1dda25d83cee6717cb2921346184665bf7ecb4c",
+        "agents/openai.yaml": "850f6458adcd601204a5c613629282ab35870cd93f6617c625825221bc8931f0",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05",
+        "references/neighborhood-patterns.md": "2640412ab02ef354b0cbc1da08798f57e016b77a394a249f982df9f14a53f448",
+        "references/output-format.md": "f2381c0728c7273fafaaac1882c601491e9850c238e44b60d5106fb3459bf614",
+        "references/ranking.md": "ed0a957618e25cb77e6003a44351884ba73351b9eb2bab2b0ff5ff6b1661a57f"
       },
       "dependencies": [
         "trailmark"
@@ -1607,7 +1607,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1627,7 +1627,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1641,30 +1641,30 @@
       "local_destination": "skills/variant-analysis",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "4d7dfdf8ec8f8260e3b52f5742253332bd6adde8a10bb77f5557da510957f89e",
-        "agents/openai.yaml": "db39ec8550af6818cf47009a0bdb37764afe67fe70aa0097af5d0fa9015cfdb0",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb",
-        "references/reporting.md": "95c1976ddf057d20a72fdfaebcd3929e35f3d689615cda75f1eb10355f9e5385",
-        "references/root-cause.md": "d75e2662dfd5d17b64adb5f296873ed16c2c2f0cd991fadb7c4983d6d1224a19",
-        "references/searching.md": "3dfda0981d1b8c12d84f6005860c105494f522b2029f086dc4e0265b59f56be6",
-        "references/triage.md": "822f05ba2e3e83b44689d7b16c556baa7e4a3b428c005800a1f31e64136bd05f",
-        "resources/variant-report-template.md": "11e8bacb3a3e937e816e914d6eddf9f1f2f67636988472ff9c98ef05a16d7300",
-        "resources/codeql/cpp.ql": "8b051330381dc27867d211fae8e9988d3fbf321b8d1f8a331e0f269b6d483228",
-        "resources/codeql/go.ql": "a47c66d377b65e87258dde2e86ce8414db4e3c81cb7f4a261ec26c0ca88a7e7e",
-        "resources/codeql/java.ql": "778c8a4931fe3d1738367d037bba98c4cd35e00ec937d623e60fcead572753f9",
-        "resources/codeql/javascript.ql": "bc6d83dec9b591a2a08813c748a522af3f3121e1b4afe2a66ff310f96d58d87e",
-        "resources/codeql/python.ql": "c9caceb6939b6971923386744c3c396c97d4c7adb67ae4447c5a8c5f4db76f79",
-        "resources/semgrep/cpp.yaml": "7cbf7fdea00ca9306c15c14545b92220401daf532b2003b6fba3a740c6b64b28",
-        "resources/semgrep/go.yaml": "ab18d68705f6a37cf17f96aeae249ec71f294d66217c2b28088f18fa1763de8d",
-        "resources/semgrep/java.yaml": "76edc208bafadd72aeef1304c46000cc104e05904fb7d942e5755c4e9f29a59b",
-        "resources/semgrep/javascript.yaml": "c7d0587ba99408e1363915a93f1e588b8556a85e33fe9107d1d690b12fbdcace",
-        "resources/semgrep/python.yaml": "8c39071c5750fbb94ff025a044c1c9af0a51d4d16a5f25c45ee0499f162887dd"
+        "SKILL.md": "7b6b78e499bcb88d05c68254ffc91ebc28edabf4e9808adcc40e2628ebb9407e",
+        "agents/openai.yaml": "6d6b67250ba8300e79491ac12e73262f54f2bf50776276fd04607ae4e3006fde",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05",
+        "references/reporting.md": "07a1d8f25537ec3da44b7c6e484bf922ab2eeaee733ced6df423df7bea517906",
+        "references/root-cause.md": "b4556f22adadc894b22c8df01d98bb94596d4e035386c780fbca73594014660c",
+        "references/searching.md": "22834e63e7412220feec9bd1d4cfd9298c17679489ad66d13be450928bf5d158",
+        "references/triage.md": "f1f0277096ae41641be311c783f2f7a1c677c2c6b6e8a485986d8d5ed7fa3653",
+        "resources/variant-report-template.md": "03333c762318a89dd819784a62695f7660713479a5009a15189314400836202f",
+        "resources/codeql/cpp.ql": "efd574081969d2bdd19e1756302d843fdbf936968a72de62eb24d66db43efc0c",
+        "resources/codeql/go.ql": "d3fa419af29bb15bf81510c54bc1ce0cf55f5b7adbdbf79cc2c8cd922d2365fb",
+        "resources/codeql/java.ql": "ee4a92a5cbde67304d17a2c5fb739fe9acf1d39ebac9406e3d3a2c1cbbbb19c1",
+        "resources/codeql/javascript.ql": "b6ceaa3acb6ba6fa89903c14c8fd3aa7cf48316e6b2588dcacae51bb423b3526",
+        "resources/codeql/python.ql": "135ec55760e1e827065e34b002c6d954b4c4293d07233a93d7ff31d9d97528a9",
+        "resources/semgrep/cpp.yaml": "41f034c9a5967cc3b87bf5880243ed21f633017111489ee843dd5d002271b10a",
+        "resources/semgrep/go.yaml": "8a8257eb8e0a7150cb7dffa2b64813691fd560de24b0f85fa6640ec2bfc6595f",
+        "resources/semgrep/java.yaml": "5be3990b052bc9ce5e1aa203d1f3c93cb3cde7d46eba463c24c661fc6b342902",
+        "resources/semgrep/javascript.yaml": "2f97e3545fcac449820c2d058bcb9cc36822e238b6249efa3a5dcb4f5f576912",
+        "resources/semgrep/python.yaml": "c1ce15574569d45555d582707db030b226763d81b2d521d9e61d6067440948f2"
       },
       "dependencies": [],
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1684,7 +1684,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1704,7 +1704,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1718,18 +1718,18 @@
       "local_destination": "skills/_plugins/dimensional-analysis/skills/dimensional-analysis",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "ddce2d476e74b22755148a777365548e4e2f3de5ec669ecb819b1c51e99a1d1b",
-        ".calcifier/recipe.py": "c29058af21f5b3048080ce4f540c1c9336f93019bec68e701284495384b500df",
-        "agents/openai.yaml": "3c88897ad3391646ceeb06eeac5f397558dc77be4a5a784692b6947cc0aeec63",
-        "assets/trail-of-bits-mark.svg": "471d8587dce637c2603fa29b91aa73a6b5414bfd109cf38d1262c712213703cb",
-        "references/annotate.md": "234a3acb986f0fc5d3044f2236e7f6659ef13b84523d95b0b003a4f56fa3fff8",
-        "references/bug-patterns.md": "08674fc9cf5c7e85bf8d887e3eeccfac99a703f062eaaa752a7a117df7044e99",
-        "references/common-dimensions.md": "6153eceef002b924cbb3ced8cab20afdff496f9c4bf87f96f9a787c34df0494c",
-        "references/dimension-algebra.md": "2b19ad8864dd74753619345d91a3decb47fda7301f7e816433f17d3f25b5e71f",
-        "references/step1.md": "67718ad6ae4dc28e5773dc47d9439ca49c06cdac79f9042d7fe542592cb04193",
-        "references/step2.md": "d575374281bfd0cc5404f8600ca5aa00b762a40626f761b164d638bc38dbb169",
-        "references/step3.md": "8a830322581490d9f25904d6d038313ac5113e47192f6822e7693fa0d45925d5",
-        "references/step4.md": "026ca138541664767ca0c678e1ae2ff8b1f88a2e0dd5db51d937e77b2d367d3a"
+        "SKILL.md": "e3a091ca6acd079a00044a74929153bd569731b08c24b4bbaba59203c734a67c",
+        ".calcifier/recipe.py": "1cf1f7483f4789066b5b3c126a0590aecee87884cf9b6d8430d6e139c3832766",
+        "agents/openai.yaml": "8eb086b9bef1931846cbd85a14f2803bc7597dcef78c7c03d7fe98756a82f412",
+        "assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05",
+        "references/annotate.md": "c7d1a0987d4da875067ee8523c1a0f40984eae4c6e6b344df59d2bbf3b7f0cd9",
+        "references/bug-patterns.md": "36818df67fc45815ce288412fac6d0bdd93da5e856d7cf8dcbe56b1d255dd526",
+        "references/common-dimensions.md": "5743496a380719fc601b592abbe357c0d2d95273ae38b019ff6da28cac77ee2d",
+        "references/dimension-algebra.md": "e60adc2108c89cb698626a8c62fe3ed65480e434c00b44a2bc9f2e43deb2bfd7",
+        "references/step1.md": "a8efef39c615993eb99f3d8739f640f283ef05ef9c092ef235b5082a455736d6",
+        "references/step2.md": "4b56acee23259c5528b28c035e61ce5d2db7720003a49d4c1bf0a84d18da8460",
+        "references/step3.md": "e6a43d2fc5f7a7adf0df560627add775d2b3f3b3da6044d31212fc4d8948ff77",
+        "references/step4.md": "5512f35bc4c458e0ea311b29397a92dc5ec4b788f9ddd4adbe7ef31c14a30f09"
       },
       "dependencies": [
         "_plugins/dimensional-analysis/agents"
@@ -1737,7 +1737,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1751,7 +1751,7 @@
       "local_destination": "skills/_plugins/regression-hunt/skills/adjudicate-regression",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "048c0d5d614ae10adad0546bd04d21f0508fa9b9f3a14fd8c45c530580cc928a"
+        "SKILL.md": "b6e17a31335c210cd1ba0d3e9969d813aeb0b1680bf7ab70de9642a079f70d34"
       },
       "dependencies": [
         "regression-hunt"
@@ -1759,7 +1759,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1773,7 +1773,7 @@
       "local_destination": "skills/_plugins/regression-hunt/skills/hunt-regressions",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "13a38d14ffd2b91d75f766141414574f8e650832aa93bfafd2f0c91ce415f4b2"
+        "SKILL.md": "9318487e0acea33c0ebb7d7cfea1dbcf6a041b324c27b8b1a459f0274ed910bf"
       },
       "dependencies": [
         "regression-hunt"
@@ -1781,7 +1781,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1795,7 +1795,7 @@
       "local_destination": "skills/_plugins/regression-hunt/skills/prepare-regression",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "58fbf9b0ac97c9ce64424beebaabc3500f93a08fcd99097a46b6f9b86cbb8d52"
+        "SKILL.md": "6c595e937d841173a79b618c934cb0f164501565736fe323df89b6fec40368e3"
       },
       "dependencies": [
         "regression-hunt"
@@ -1803,7 +1803,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1817,8 +1817,8 @@
       "local_destination": "skills/_plugins/regression-hunt/skills/regression-hunt",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "7a4410a5ec772f608fdfe514e0b6ee360107666796ddcbe3a4197ce8158ae177",
-        "agents/openai.yaml": "a18a697b45f6ed6be38eced1068a061c0e0a4f1e7f3ccd76fc5c3263536a8ce5"
+        "SKILL.md": "90d8c930d40c54a17f63b6ecc2de3693158913d900972766572f2f84c8dd20cb",
+        "agents/openai.yaml": "affa6228e706137659b30c04e192a4f27746b30615b36b68c8450c27688b8a4c"
       },
       "dependencies": [
         "_plugins/regression-hunt/{docs,references,scripts}"
@@ -1826,7 +1826,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1840,7 +1840,7 @@
       "local_destination": "skills/_plugins/regression-hunt/skills/replay-regression",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "0eed06d50f7112aa7e0ad0687d3a9cdedb2b40306a324b4e89627bfa8e1408d6"
+        "SKILL.md": "ff7afd6c9a06d6ac7de8c436a0bb1179d48c40116722bb371f12971c3ac313b8"
       },
       "dependencies": [
         "regression-hunt"
@@ -1848,7 +1848,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1862,7 +1862,7 @@
       "local_destination": "skills/_plugins/regression-hunt/skills/report-regressions",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "c2a4d4362a68fb8f4e2983c035f47cdefc38b4a6292c81c11b894c8c97dc1fd4"
+        "SKILL.md": "cf17208f4a444f6be10b8661a5a60c9f893c4cce750e9cf7b2b78dfe44725c13"
       },
       "dependencies": [
         "regression-hunt"
@@ -1870,7 +1870,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1884,7 +1884,7 @@
       "local_destination": "skills/_plugins/regression-hunt/skills/reproduce-regression",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "da7c2d64a34a6fae35c48fa6bba879f0b42a5a5df12ad7e00152838f30fa1601"
+        "SKILL.md": "a78302aebe220778ed35ca27f78f03316fd44fbba1aa819743c512f9847ecfbe"
       },
       "dependencies": [
         "regression-hunt"
@@ -1892,7 +1892,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1906,7 +1906,7 @@
       "local_destination": "skills/_plugins/patching-bugs/skills/implement-patch",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "02955db9c4b33c45d04a86aee451fd87b8385b9269e43c0e8e26c3200c8b70fe"
+        "SKILL.md": "64d164de3e3981774facafb3187ecc648809a9ce53acb718b0789e9600458fa2"
       },
       "dependencies": [
         "patching-bugs"
@@ -1914,7 +1914,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1928,7 +1928,7 @@
       "local_destination": "skills/_plugins/patching-bugs/skills/patching-bugs",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "0ac027245bf8b7d3c0b269171044d1e6783504949b478965647b035a3275745c"
+        "SKILL.md": "27e5b699cfa003945c0135fe7e9d99560c0d6ac8b73a591f489400bc083f9d46"
       },
       "dependencies": [
         "_plugins/patching-bugs/{references,schemas,scripts}",
@@ -1937,7 +1937,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1951,7 +1951,7 @@
       "local_destination": "skills/_plugins/patching-bugs/skills/prove-patch",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "ea7a9cba997143e95e366bab56cb57d2082dfd8eee23665463ddb2c686bf5074"
+        "SKILL.md": "20aa468847e1c0c61525519a49bca1e26dd9fca016f5474ac296544656035bce"
       },
       "dependencies": [
         "patching-bugs"
@@ -1959,7 +1959,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1973,7 +1973,7 @@
       "local_destination": "skills/_plugins/patching-bugs/skills/reproduce-bug",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "603553b96efdc5fbde780ce070b222ca33a5a3919239394de8d4cf87ea672fbc"
+        "SKILL.md": "af835d87fd4598ad5f09f7b917c4b4914066523f7984b484f81566be7789d513"
       },
       "dependencies": [
         "patching-bugs"
@@ -1981,7 +1981,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     },
     {
@@ -1995,7 +1995,7 @@
       "local_destination": "skills/_plugins/patching-bugs/skills/validate-bug",
       "license": "CC-BY-SA-4.0",
       "sha256_manifest": {
-        "SKILL.md": "38d8e93400d28ac25c26dceba26c17f586eeaa52f8c66fd6825f74457c806d16"
+        "SKILL.md": "b26f141e2674944721c03e2ab8b1bef1c55787497695b011c9c0c4025cee869d"
       },
       "dependencies": [
         "patching-bugs"
@@ -2003,7 +2003,7 @@
       "compatibility_status": "COMPATIBLE",
       "compatibility_notes": [],
       "security_review_status": "APPROVED_STATIC_REVIEW",
-      "installation_timestamp": "2026-12-23T14:24:10Z",
+      "installation_timestamp": "2027-01-01T03:17:36Z",
       "validation_status": "VALIDATED"
     }
   ],
