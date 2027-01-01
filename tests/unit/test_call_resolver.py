@@ -268,3 +268,34 @@ def test_property_call_sites_preserved_and_resolved_has_target(n_calls: int) -> 
     for rec in calls.calls:
         assert rec.status == CallTargetStatus.RESOLVED
         assert rec.target is not None
+
+
+@pytest.mark.unit
+def test_external_param_annotation_external_reexport_and_ambiguous_import_calls(
+    tmp_path: Path,
+) -> None:
+    files = {
+        "pyproject.toml": '[project]\nname = "edges"\ndependencies = ["fastapi"]\n',
+        "ext_reexp.py": "from fastapi import APIRouter\nfrom json import loads as json_loads\n",
+        "dup.py": "def hit():\n    return 1\n",
+        "src/dup.py": "def hit():\n    return 2\n",
+        "caller.py": (
+            "from fastapi import APIRouter\n"
+            "import ext_reexp\n"
+            "import dup\n"
+            "from dup import hit\n"
+            "from ext_reexp import *\n"
+            "def use_ext(r: APIRouter):\n"
+            "    r.get('/health')\n"
+            "    ext_reexp.json_loads('{}')\n"
+            "    dup.hit()\n"
+            "    hit()\n"
+        ),
+    }
+    _ir, _sym, _imp, call_res = _resolve_repo(tmp_path, files)
+    by_callee = {(c.caller_module, c.raw_callee): c for c in call_res.calls}
+
+    assert by_callee[("caller", "r.get")].status == CallTargetStatus.EXTERNAL
+    assert by_callee[("caller", "ext_reexp.json_loads")].status == CallTargetStatus.EXTERNAL
+    assert by_callee[("caller", "dup.hit")].status == CallTargetStatus.MULTIPLE_CANDIDATES
+    assert by_callee[("caller", "hit")].status == CallTargetStatus.MULTIPLE_CANDIDATES

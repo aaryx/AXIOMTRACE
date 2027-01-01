@@ -1,0 +1,1 @@
+"""Commerce FastAPI fixture package."""

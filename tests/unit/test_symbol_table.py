@@ -13,6 +13,7 @@ from axiomtrace.ir.normalization import normalize_parse_result
 from axiomtrace.parsing.python_parser import PythonTreeSitterParser
 from axiomtrace.pipeline import run_foundation_pipeline
 from axiomtrace.symbols.models import (
+    ClosureCaptureRecord,
     ReferenceKind,
     ReferenceResolutionStatus,
     ScopeKind,
@@ -258,11 +259,27 @@ def test_validator_catches_dangling_parent_and_duplicate_symbol_ids() -> None:
                 mod_sym.references[0].model_copy(
                     update={"reference_id": "ref_bad_target", "target_symbol_id": "missing_sym"}
                 ),
+                mod_sym.references[0].model_copy(
+                    update={"reference_id": mod_sym.references[0].reference_id}
+                ),
+            ),
+            "closure_captures": (
+                ClosureCaptureRecord(
+                    capture_id="cap_bad",
+                    inner_scope_id="missing_inner",
+                    outer_scope_id="missing_outer",
+                    symbol_name="x",
+                    target_symbol_id="missing_sym",
+                    is_nonlocal=False,
+                    evidence=mod_sym.symbols[0].evidence,
+                ),
             ),
         }
     )
     errs3 = validate_symbol_table(repo_sym.model_copy(update={"modules": (bad_mod3,)}))
     assert any("Missing root_scope_id" in e for e in errs3)
+    assert any("Duplicate reference_id" in e for e in errs3)
+    assert any("Closure capture cap_bad" in e for e in errs3)
     assert any("Duplicate scope_id" in e for e in errs3)
     assert any("Dangling child_scope_id" in e for e in errs3)
     assert any("missing scope_id" in e for e in errs3)
