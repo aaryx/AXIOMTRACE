@@ -2,7 +2,7 @@
 
 **Coverage-Aware Cross-File Business Logic Verification Engine**
 
-> **Current Implementation Status (Mission 02 Complete):** Components 1–4 (**Secure Repository Ingestion**, **Deterministic Source Inventory**, **Tree-sitter Python Parser Adapter**, **Normalized IR**) and **Semantic Coverage Tiers 1–2** are implemented and verified. Cross-file symbol/call graphs, CFG/DFG/PDG slicing, Z3 invariant solving, anti-satisficing scheduling, and PR bots are **designed and planned** (not yet implemented).
+> **Current Implementation Status (Mission 03 Complete):** Components 1–6 (**Secure Repository Ingestion**, **Deterministic Source Inventory**, **Tree-sitter Python Parser Adapter**, **Normalized IR**, **Lexical Symbol & Cross-File Import/Call Resolution**, and **`rustworkx`-backed `ProgramGraphProvider`**) plus **Semantic Coverage Tiers 1–4** (`Tier 5` explicitly `NOT_IMPLEMENTED`) are implemented and verified. CFG/DFG/PDG slicing, FastAPI workflow extraction, Z3 invariant solving, anti-satisficing scheduling, and PR bots remain **planned** (not yet implemented).
 
 ## Overview & Research Motivation
 
@@ -23,17 +23,18 @@ flowchart TD
     Parse --> IR["4. Normalized IR [Implemented]"]
     Inv --> Cov12["Coverage Tiers 1-2 [Implemented]"]
     Parse --> Cov12
-    IR --> SymGraph["5-6. Symbols & ProgramGraphProvider [Planned: Mission 03]"]
-    SymGraph --> WfInv["7-9. Workflows, YAML Invariants & Obligations [Planned: Mission 04]"]
-    WfInv --> Z3Ledger["10-14. Z3 Verifier, Ledger & Coverage Tiers 3-8 [Planned: Mission 05]"]
+    IR --> SymGraph["5-6. Symbols, Imports, Calls & ProgramGraphProvider [Implemented]"]
+    SymGraph --> Cov34["Coverage Tiers 3-4 [Implemented; Tier 5 NOT_IMPLEMENTED]"]
+    SymGraph --> WfInv["7-9. CFG/DFG/PDG, Workflows, Invariants & Obligations [Planned: Mission 04]"]
+    WfInv --> Z3Ledger["10-14. Z3 Verifier, Ledger & Coverage Tiers 5-8 [Planned: Mission 05]"]
     Z3Ledger --> Out["15-18. Quarantined AI, Incremental PR & SARIF [Planned: Mission 06+]"]
 ```
 
 ## Technology Stack
 
 - **Language & Environment:** Python `3.12` (`.python-version`), `uv` (`uv.lock`)
-- **Parsing & IR:** `tree-sitter` (`0.27.0`), `tree-sitter-python` (`0.25.0`), `pydantic` (`2.14.4`)
-- **Planned Graph & SMT Stack:** `rustworkx` (`0.18.1`), `z3-solver` (`5.5.0.0`), optional `trailmark` adapter
+- **Parsing, Symbols & Graphs:** `tree-sitter` (`0.27.0`), `tree-sitter-python` (`0.25.0`), `pydantic` (`2.14.4`), `rustworkx` (`0.18.1`), optional `trailmark` adapter
+- **Planned Verification Stack:** `z3-solver` (`5.5.0.0`), CFG/DFG/PDG slicing, anti-satisficing ledger
 - **Quality & Security Tooling:** `pytest`, `pytest-cov`, `hypothesis`, `ruff`, `mypy`, `bandit`, `pip-audit`
 
 ## Development Setup
@@ -67,8 +68,9 @@ AXIOMTRACE analyzes target repositories in **strictly read-only mode** and treat
 - Roadmap:
   - **Mission 00–01:** Governance, 90-skill ecosystem, research validation, ADRs 0001–0006, reproducible `uv` setup *(Complete)*
   - **Mission 02:** Safe ingestion, source inventory, Tree-sitter Python parser, normalized IR, Tiers 1–2 coverage *(Complete)*
-  - **Mission 03:** Cross-file symbol resolution, `ProgramGraphProvider`, CFG/DFG/PDG, Tiers 3–5 coverage *(Next)*
-  - **Mission 04+:** FastAPI workflow extraction, YAML invariant checker, bounded Z3 SMT verifier, anti-satisficing ledger, incremental PR analysis
+  - **Mission 03:** Cross-file lexical symbols, static imports, conservative call resolution, `rustworkx` `ProgramGraphProvider`, Tiers 3–4 coverage *(Complete)*
+  - **Mission 04:** CFG/DFG/PDG slicing, FastAPI workflow extraction (`Tier 5`), YAML invariant validator, obligation generator *(Next)*
+  - **Mission 05+:** Bounded Z3 SMT verifier, anti-satisficing ledger (`Tiers 6–8`), quarantined AI slices, incremental PR analysis
 
 ## License & Attribution
 

@@ -2,6 +2,19 @@
 
 All notable changes to AXIOMTRACE are documented in this file.
 
+## [0.2.0-dev] - 2027-01-01 (Mission 03)
+
+### Added
+- **Component 5 (`src/axiomtrace/symbols/`):**
+  - Static Python lexical scope & deterministic symbol tables (`MODULE`, `CLASS`, `FUNCTION`, `ASYNC_FUNCTION`, `COMPREHENSION`, `LAMBDA`), LEGB class-scope skip semantics, `global`/`nonlocal`/closure captures, shadowing, dynamic construct flags, canonical JSON roundtrip, and validation.
+  - Cross-file static import resolution (`RESOLVED_INTERNAL`, `RESOLVED_EXTERNAL`, `AMBIGUOUS`, `UNRESOLVED`, `DYNAMIC`, `UNSUPPORTED`) with relative/package/`src/`/namespace support, bounded re-export chains, iterative cycle detection, and safe `pyproject.toml` dependency manifest parsing via `tomllib`.
+  - Conservative interprocedural call-target resolution accounting for 100% of IR call sites with explicit `RESOLVED`, `MULTIPLE_CANDIDATES`, `EXTERNAL`, `UNSUPPORTED`, and `UNRESOLVED` classifications.
+- **Component 6 (`src/axiomtrace/graphs/`):**
+  - Provider-independent `ProgramGraphProvider` protocol, canonical `ProgramGraphDocument` node/edge schema with explicit `EdgeCertainty`, `rustworkx.PyDiGraph`-backed bounded cyclic traversal & path queries, structural validator, and optional deferred `trailmark` probe (`ADR-0002`).
+- **Semantic Coverage Tiers 3–5 (`src/axiomtrace/coverage/` & `pipeline.py`):**
+  - `Tier3SymbolCoverage`, `Tier4GraphCoverage`, `Tier5WorkflowCoverage` (`NOT_IMPLEMENTED`), and `run_graph_pipeline`.
+- **Verification & Benchmarks:** `92`-test suite (`91 passed, 1 skipped` locally on Windows; `92 passed` on Ubuntu CI), `92%` repo-wide branch coverage, cross-file FastAPI commerce fixture, Hypothesis graph properties, zero-execution security tests, and seeded Mission 03 performance baseline.
+
 ## [0.1.0-dev] - 2027-01-01 (Mission 02)
 
 ### Added
