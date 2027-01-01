@@ -1,0 +1,7 @@
+# Filesystem & Concurrency Security Limitations
+
+AXIOMTRACE's ingestion layer hardens local filesystem reads, but **does not claim race-proof atomic snapshots** against an adversary with concurrent write access to the target directory during analysis:
+
+1. **TOCTOU Race Window:** On Windows, POSIX `O_NOFOLLOW` is unavailable and user-mode processes cannot freeze a directory tree atomically without Volume Shadow Copy (VSS). AXIOMTRACE narrows the race window by opening files with `os.O_RDONLY`, validating `os.fstat(fd)` against pre-open `os.lstat` `(st_mode, st_size, st_ino, st_mtime_ns)` before and after chunked reads, and emitting `CHANGED_DURING_ANALYSIS` on mismatch. A sub-millisecond swap preserving size/mtime/inode remains theoretically possible on an actively mutated directory; therefore, **analyze immutable snapshots or read-only mounts in adversarial settings**.
+2. **Windows Symlink Privilege Requirement:** Creating POSIX-style symlinks on standard Windows accounts without Developer Mode fails with `OSError`, so one symlink-loop test skips gracefully when unprivileged while Windows directory junctions (`mklink /J`) and mocked inode-cycle tests verify loop/escape defenses directly.
+3. **Hardlinks & Case Collisions:** Hardlinks share an underlying file cleanly, and case-insensitive collisions (e.g., `Auth.py` vs `auth.py` from case-sensitive archives unpacked on NTFS) are surfaced via `CASE_COLLISION` warnings rather than silently merging paths.
