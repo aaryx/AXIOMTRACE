@@ -1,0 +1,17 @@
+name: Feature / ADR Proposal
+description: Propose a new analyzer capability, ADR, or benchmark enhancement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Architectural Context & Goal
+      description: Describe the capability gap and alignment with AGENTS.md principles.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria & Soundness Assumptions
+    validations:
+      required: true

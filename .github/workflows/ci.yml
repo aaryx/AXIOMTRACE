@@ -1,0 +1,60 @@
+name: AXIOMTRACE CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Test & Security (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Verify lockfile and sync environment
+        run: |
+          uv lock --check
+          uv sync --locked
+
+      - name: Verify project-local skills integrity
+        run: uv run --no-sync python tools/skills/verify_skills.py
+
+      - name: Run test suite with branch coverage
+        run: uv run --no-sync pytest --cov=src/axiomtrace --cov-branch --cov-report=term-missing
+
+      - name: Run Ruff lint and format checks
+        run: |
+          uv run --no-sync ruff check src tests tools
+          uv run --no-sync ruff format --check src tests tools
+
+      - name: Run Mypy type checks
+        run: uv run --no-sync mypy
+
+      - name: Run Bandit SAST and pip-audit
+        run: |
+          uv run --no-sync bandit -q -r src/axiomtrace tools/skills
+          uv run --no-sync pip-audit

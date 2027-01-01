@@ -1,0 +1,24 @@
+name: Bug Report
+description: Report a bug, false verification result, or security/containment issue
+labels: ["bug", "triage"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Clear description of the defect or unexpected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal Reproduction
+      description: Include OS, Python version, commit SHA, and synthetic fixture.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. Observed Result
+    validations:
+      required: true
