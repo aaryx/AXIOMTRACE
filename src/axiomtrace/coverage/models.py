@@ -14,6 +14,7 @@ class CoverageStatus(StrEnum):
     INCOMPLETE_COVERAGE = "INCOMPLETE_COVERAGE"
     EMPTY_DENOMINATOR = "EMPTY_DENOMINATOR"
     DENOMINATOR_UNCERTAIN = "DENOMINATOR_UNCERTAIN"
+    NOT_IMPLEMENTED = "NOT_IMPLEMENTED"
 
 
 class Tier1SourceCoverage(BaseModel):
@@ -60,3 +61,54 @@ class Tier2ParsingCoverage(BaseModel):
     full_parse_byte_ratio: float | None = Field(default=None, ge=0.0, le=1.0)
     status: CoverageStatus
     incomplete_reasons: tuple[str, ...] = ()
+
+
+class Tier3SymbolCoverage(BaseModel):
+    """Tier 3: Static lexical & import symbol resolution coverage."""
+
+    model_config = ConfigDict(frozen=True)
+
+    discovered_declarations: int = Field(ge=0)
+    indexed_declarations: int = Field(ge=0)
+    eligible_references: int = Field(ge=0)
+    resolved_references: int = Field(ge=0)
+    ambiguous_references: int = Field(ge=0)
+    dynamic_references: int = Field(ge=0)
+    unresolved_references: int = Field(ge=0)
+    unsupported_references: int = Field(ge=0)
+    external_references: int = Field(ge=0)
+    resolution_ratio: float | None = Field(default=None, ge=0.0, le=1.0)
+    denominator_uncertain: bool
+    status: CoverageStatus
+    incomplete_reasons: tuple[str, ...] = ()
+
+
+class Tier4GraphCoverage(BaseModel):
+    """Tier 4: Program graph call-edge certainty coverage (external deps tracked separately)."""
+
+    model_config = ConfigDict(frozen=True)
+
+    eligible_call_sites: int = Field(ge=0)
+    resolved_call_sites: int = Field(ge=0)
+    candidate_call_sites: int = Field(ge=0)
+    dynamic_call_sites: int = Field(ge=0)
+    unresolved_call_sites: int = Field(ge=0)
+    external_call_sites: int = Field(ge=0)
+    candidate_relationships: int = Field(ge=0)
+    unresolved_graph_obligations: int = Field(ge=0)
+    resolved_edge_ratio: float | None = Field(default=None, ge=0.0, le=1.0)
+    denominator_uncertain: bool
+    status: CoverageStatus
+    incomplete_reasons: tuple[str, ...] = ()
+
+
+class Tier5WorkflowCoverage(BaseModel):
+    """Tier 5: Workflow discovery status (explicitly NOT_IMPLEMENTED until Mission 04)."""
+
+    model_config = ConfigDict(frozen=True)
+
+    implemented: bool = False
+    status: CoverageStatus = CoverageStatus.NOT_IMPLEMENTED
+    discovered_entrypoints: int = 0
+    mapped_workflows: int = 0
+    reason: str = "Workflow discovery (Component 7 / FastAPI extractor) is deferred to Mission 04"
