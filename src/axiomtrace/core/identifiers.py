@@ -46,3 +46,38 @@ def compute_ir_node_id(
 ) -> str:
     """Compute deterministic IR node identifier from provenance and pre-order ordinal."""
     return f"ir_{_sha256_hex(['ir', file_id, kind, str(start_byte), str(end_byte), str(ordinal)])[:24]}"
+
+
+def compute_scope_id(
+    file_id: str,
+    kind: str,
+    qualified_name: str,
+    start_byte: int,
+    end_byte: int,
+) -> str:
+    """Compute deterministic lexical scope identifier."""
+    return f"scope_{_sha256_hex(['scope', file_id, kind, qualified_name, str(start_byte), str(end_byte)])[:24]}"
+
+
+def compute_symbol_id(
+    snapshot_id: str,
+    file_id: str,
+    qualified_name: str,
+    kind: str,
+    start_byte: int,
+    end_byte: int,
+) -> str:
+    """Compute deterministic canonical symbol identifier."""
+    return f"sym_{_sha256_hex(['sym', snapshot_id, file_id, qualified_name, kind, str(start_byte), str(end_byte)])[:24]}"
+
+
+def compute_reference_id(
+    snapshot_id: str,
+    file_id: str,
+    reference_kind: str,
+    name: str,
+    start_byte: int,
+    end_byte: int,
+) -> str:
+    """Compute deterministic symbol reference identifier."""
+    return f"ref_{_sha256_hex(['ref', snapshot_id, file_id, reference_kind, name, str(start_byte), str(end_byte)])[:24]}"
