@@ -2,6 +2,23 @@
 
 All notable changes to AXIOMTRACE are documented in this file.
 
+## [0.3.0-dev] - 2027-01-02 (Mission 04)
+
+### Added
+- **Control Flow & Exceptional Control Flow (`src/axiomtrace/cfg/`):**
+  - Intraprocedural `FunctionCFG` / `RepositoryCFGSet` supporting basic blocks, `if`/`elif`/`else`, `while`/`for` zero-iteration escape & `else` clauses, `break`/`continue`/`return`/`raise`, short-circuit Boolean & ternary expressions, impossible fallthrough suppression, and JSON validation (`axiomtrace.cfg.v1`).
+  - Exceptional control flow (`try`/`except [as err]`/`else`/`finally`), distinct abrupt `finally` unwinding paths for `return`/`break`/`continue`, per-occurrence statement IDs, bounded `_MAX_FINALLY_UNWIND_DEPTH`, and conservative `with`/`async`/`yield` uncertainty.
+- **Data Flow & Bounded Interprocedural Analysis (`src/axiomtrace/dfg/`):**
+  - Monotone worklist reaching definitions with entry `UNBOUND_SENTINEL`, conservative non-killing tracking across aliasing, mutable containers, attributes, globals, closures, reflection, and external/unresolved calls, plus `axiomtrace.dfg.v1` JSON roundtrip and validation.
+  - Bounded cross-file `interprocedural.py` (`CalleeSummary`, positional/keyword arg binding, mutually recursive summary fixpoint, `*args`/`**kwargs` & candidate/external boundaries, hard `InterproceduralLimits` emitting `INCOMPLETE`).
+- **Evidence-Backed PDG & Program Slicing (`src/axiomtrace/pdg/`):**
+  - Ferrante post-dominance frontier `ProgramDependenceGraph` using synthetic-exit augmentation (`__SYNTHETIC_PDG_EXIT__`) handling exit-less infinite loops, unreachable exclusion, and all 6 dependency kinds (`CONTROL_DEPENDENCY`, `DATA_DEPENDENCY`, `POSSIBLE_DEPENDENCY`, `CALL_DEPENDENCY`, `RETURN_DEPENDENCY`, `UNKNOWN_DEPENDENCY`).
+  - Bounded cycle-safe forward/backward slicing (`slicing.py`) supporting 7 selector criteria, dependency-kind filtering, unresolved-boundary transparency, truncation flags, and slice-to-graph ratio reporting.
+- **Static FastAPI Workflow Discovery & Tier 5 Coverage (`src/axiomtrace/workflows/`, `coverage/`, `pipeline.py`):**
+  - Purely static `FastAPI` / `APIRouter` / `include_router` / `Depends(...)` / cross-file service chain extractor enforcing `invariant_verified=False` and recording dynamic route, middleware, and DB/external uncertainty.
+  - Enabled live `Tier5WorkflowCoverage` (`implemented=True`) inside `run_graph_pipeline` with honest `EMPTY_DENOMINATOR` / `DENOMINATOR_UNCERTAIN` / `INCOMPLETE_COVERAGE` / `COMPLETE_COVERAGE` states.
+- **Hardening & Baseline (`tools/benchmarks/measure_m04_baseline.py`):** `128 passed, 1 skipped` locally (`129` total including Unix symlink test on Ubuntu), `93%` branch coverage across M04 modules, expanded `call_resolver.py` tests (`91%`), hostile-repo non-execution & deep-nesting security tests, Hypothesis end-to-end properties, and seeded 10/25/50-module benchmarks.
+
 ## [0.2.0-dev] - 2027-01-01 (Mission 03)
 
 ### Added
