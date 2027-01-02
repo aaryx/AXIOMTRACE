@@ -299,3 +299,50 @@ def test_external_param_annotation_external_reexport_and_ambiguous_import_calls(
     assert by_callee[("caller", "ext_reexp.json_loads")].status == CallTargetStatus.EXTERNAL
     assert by_callee[("caller", "dup.hit")].status == CallTargetStatus.MULTIPLE_CANDIDATES
     assert by_callee[("caller", "hit")].status == CallTargetStatus.MULTIPLE_CANDIDATES
+
+
+@pytest.mark.unit
+def test_multilevel_inheritance_annotated_local_noncallable_and_missing_imports(
+    tmp_path: Path,
+) -> None:
+    files = {
+        "pyproject.toml": '[project]\nname = "edges2"\ndependencies = ["fastapi"]\n',
+        "defs.py": (
+            "CONST_NUM = 123\n"
+            "class GrandBase:\n"
+            "    def root_op(self):\n"
+            "        return self.missing_self_method()\n"
+            "class MidBase(GrandBase):\n"
+            "    pass\n"
+            "class LeafSvc(MidBase):\n"
+            "    def leaf_op(self):\n"
+            "        return self.root_op()\n"
+            "def make_svc():\n"
+            "    return LeafSvc()\n"
+        ),
+        "use.py": (
+            "from defs import CONST_NUM, LeafSvc as AliasedLeaf, make_svc\n"
+            "from missing_pkg import ghost_call\n"
+            "from unverified import ExtClass\n"
+            "def runner(unverified_p: ExtClass):\n"
+            "    svc: AliasedLeaf = make_svc()\n"
+            "    a = svc.root_op()\n"
+            "    b = AliasedLeaf().leaf_op()\n"
+            "    c = CONST_NUM()\n"
+            "    d = ghost_call()\n"
+            "    e = unverified_p.unknown_op()\n"
+            "    svc = make_svc()\n"
+            "    f = svc.root_op()\n"
+            "    return (a, b, c, d, e, f)\n"
+        ),
+    }
+    _ir, _sym, _imp, call_res = _resolve_repo(tmp_path, files)
+    by_callee = {(c.caller_module, c.raw_callee): c for c in call_res.calls}
+
+    assert by_callee[("defs", "self.missing_self_method")].status == CallTargetStatus.UNRESOLVED
+    assert by_callee[("defs", "self.root_op")].status == CallTargetStatus.RESOLVED
+    assert by_callee[("use", "AliasedLeaf")].status == CallTargetStatus.RESOLVED
+    assert by_callee[("use", "AliasedLeaf().leaf_op")].status == CallTargetStatus.RESOLVED
+    assert by_callee[("use", "CONST_NUM")].status == CallTargetStatus.UNRESOLVED
+    assert by_callee[("use", "ghost_call")].status == CallTargetStatus.UNRESOLVED
+    assert by_callee[("use", "unverified_p.unknown_op")].status == CallTargetStatus.UNRESOLVED
