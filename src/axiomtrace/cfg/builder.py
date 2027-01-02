@@ -293,7 +293,7 @@ class _CFGBuilder:
                     stack.append(ch)
 
         return CFGStatement(
-            statement_id=_stable_id("cfgst", self.cfg_id, node.node_id),
+            statement_id=_stable_id("cfgst", self.cfg_id, node.node_id, str(self._next_ord())),
             ir_node_id=node.node_id,
             kind=node.kind,
             cst_type=node.cst_type,
@@ -588,7 +588,9 @@ class _CFGBuilder:
                         has_bare_except = True
                     bound_names, exc_body = self._split_except_clause(exc_node)
                     hdr_stmt = CFGStatement(
-                        statement_id=_stable_id("cfgst", self.cfg_id, exc_node.node_id),
+                        statement_id=_stable_id(
+                            "cfgst", self.cfg_id, exc_node.node_id, str(self._next_ord())
+                        ),
                         ir_node_id=exc_node.node_id,
                         kind=exc_node.kind,
                         cst_type=exc_node.cst_type,
