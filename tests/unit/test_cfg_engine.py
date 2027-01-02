@@ -7,7 +7,7 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from axiomtrace.cfg.builder import build_repository_cfgs
-from axiomtrace.cfg.models import CFGBlockKind, CFGEdgeKind
+from axiomtrace.cfg.models import CFGBlockKind, CFGEdgeKind, RepositoryCFGSet
 from axiomtrace.cfg.serialization import cfg_from_json, cfg_to_json
 from axiomtrace.cfg.validation import validate_cfg_set, validate_function_cfg
 from axiomtrace.core.errors import IRValidationError
@@ -18,7 +18,7 @@ from axiomtrace.parsing.python_parser import PythonTreeSitterParser
 from axiomtrace.symbols.scope_builder import build_repository_symbol_table
 
 
-def _build_cfgs(src: bytes, rel_path: str = "app/mod.py"):
+def _build_cfgs(src: bytes, rel_path: str = "app/mod.py") -> RepositoryCFGSet:
     pr = PythonTreeSitterParser().parse_bytes("f_cfg", rel_path, src, ResourceLimits())
     ir_mod = normalize_parse_result(pr, ResourceLimits())
     doc = IRDocument(
