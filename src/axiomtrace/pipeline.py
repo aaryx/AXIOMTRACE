@@ -41,6 +41,8 @@ from axiomtrace.symbols.import_resolver import (
 )
 from axiomtrace.symbols.models import RepositorySymbolTable
 from axiomtrace.symbols.scope_builder import build_repository_symbol_table
+from axiomtrace.workflows.fastapi_extractor import discover_fastapi_workflows
+from axiomtrace.workflows.models import FastAPIWorkflowResult
 
 
 class FoundationRunResult(BaseModel):
@@ -70,6 +72,7 @@ class GraphPipelineRunResult(BaseModel):
     tier3_coverage: Tier3SymbolCoverage
     tier4_coverage: Tier4GraphCoverage
     tier5_coverage: Tier5WorkflowCoverage
+    workflow_result: FastAPIWorkflowResult | None = None
 
 
 def run_foundation_pipeline(
@@ -244,7 +247,18 @@ def run_graph_pipeline(
         discovery_incomplete=manifest.discovery_incomplete,
         incomplete_reasons=manifest.incomplete_reasons,
     )
-    t5 = compute_tier5_workflow_coverage()
+    wf_res = discover_fastapi_workflows(
+        ir_doc,
+        sym_table,
+        call_res,
+        import_result=imp_res,
+        source_by_file_id=content_by_file_id,
+    )
+    t5 = compute_tier5_workflow_coverage(
+        wf_res,
+        discovery_incomplete=manifest.discovery_incomplete,
+        incomplete_reasons=manifest.incomplete_reasons,
+    )
 
     return GraphPipelineRunResult(
         manifest=manifest,
@@ -258,4 +272,5 @@ def run_graph_pipeline(
         tier3_coverage=t3,
         tier4_coverage=t4,
         tier5_coverage=t5,
+        workflow_result=wf_res,
     )

@@ -103,12 +103,17 @@ class Tier4GraphCoverage(BaseModel):
 
 
 class Tier5WorkflowCoverage(BaseModel):
-    """Tier 5: Workflow discovery status (explicitly NOT_IMPLEMENTED until Mission 04)."""
+    """Tier 5: Static FastAPI workflow discovery and entrypoint mapping coverage."""
 
     model_config = ConfigDict(frozen=True)
 
     implemented: bool = False
     status: CoverageStatus = CoverageStatus.NOT_IMPLEMENTED
-    discovered_entrypoints: int = 0
-    mapped_workflows: int = 0
-    reason: str = "Workflow discovery (Component 7 / FastAPI extractor) is deferred to Mission 04"
+    discovered_entrypoints: int = Field(default=0, ge=0)
+    mapped_workflows: int = Field(default=0, ge=0)
+    unmapped_entrypoints: int = Field(default=0, ge=0)
+    dynamic_or_uncertain_routes: int = Field(default=0, ge=0)
+    mapping_ratio: float | None = Field(default=None, ge=0.0, le=1.0)
+    denominator_uncertain: bool = False
+    incomplete_reasons: tuple[str, ...] = ()
+    reason: str = "Workflow discovery (Component 7 / FastAPI extractor) not executed"

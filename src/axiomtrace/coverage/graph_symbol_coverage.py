@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from axiomtrace.coverage.models import (
     CoverageStatus,
     Tier3SymbolCoverage,
@@ -12,6 +14,9 @@ from axiomtrace.graphs.models import EdgeCertainty, ProgramGraphDocument
 from axiomtrace.symbols.call_resolver import CallResolutionResult, CallTargetStatus
 from axiomtrace.symbols.import_resolver import ImportResolutionResult, ImportResolutionStatus
 from axiomtrace.symbols.models import ReferenceResolutionStatus, RepositorySymbolTable
+
+if TYPE_CHECKING:
+    from axiomtrace.workflows.models import FastAPIWorkflowResult
 
 
 def compute_tier3_symbol_coverage(
@@ -177,6 +182,75 @@ def compute_tier4_graph_coverage(
     )
 
 
-def compute_tier5_workflow_coverage() -> Tier5WorkflowCoverage:
-    """Return explicit NOT_IMPLEMENTED status for deferred Tier 5 workflow discovery."""
-    return Tier5WorkflowCoverage()
+def compute_tier5_workflow_coverage(
+    workflow_result: FastAPIWorkflowResult | None = None,
+    *,
+    discovery_incomplete: bool = False,
+    incomplete_reasons: tuple[str, ...] = (),
+) -> Tier5WorkflowCoverage:
+    """Compute honest Tier 5 workflow coverage or explicit NOT_IMPLEMENTED when omitted."""
+    if workflow_result is None:
+        return Tier5WorkflowCoverage(
+            implemented=False,
+            status=CoverageStatus.NOT_IMPLEMENTED,
+            reason="Workflow discovery result not supplied",
+        )
+
+    from axiomtrace.workflows.models import WorkflowUncertaintyKind
+
+    total_eps = len(workflow_result.entrypoints) + workflow_result.unmapped_route_candidates
+    mapped = sum(
+        1
+        for ep in workflow_result.entrypoints
+        if ep.path_is_static
+        and ep.handler_symbol_id is not None
+        and not ep.unresolved_dependency_targets
+    )
+    unmapped = total_eps - mapped
+    dyn_routes = sum(
+        1
+        for u in workflow_result.uncertainties
+        if u.kind
+        in {
+            WorkflowUncertaintyKind.DYNAMIC_ROUTE_PATH,
+            WorkflowUncertaintyKind.DYNAMIC_DECORATOR,
+            WorkflowUncertaintyKind.DYNAMIC_ROUTER,
+        }
+    )
+    reasons = list(incomplete_reasons)
+    if dyn_routes > 0:
+        reasons.append("dynamic_or_uncertain_fastapi_routes")
+    if workflow_result.completeness == "INCOMPLETE":
+        reasons.append("workflow_extraction_incomplete")
+
+    denom_uncertain = (
+        discovery_incomplete or dyn_routes > 0 or workflow_result.completeness == "INCOMPLETE"
+    )
+    if total_eps == 0:
+        ratio = None
+        status = (
+            CoverageStatus.DENOMINATOR_UNCERTAIN
+            if denom_uncertain
+            else CoverageStatus.EMPTY_DENOMINATOR
+        )
+    else:
+        ratio = mapped / total_eps
+        if denom_uncertain:
+            status = CoverageStatus.DENOMINATOR_UNCERTAIN
+        elif mapped == total_eps:
+            status = CoverageStatus.COMPLETE_COVERAGE
+        else:
+            status = CoverageStatus.INCOMPLETE_COVERAGE
+
+    return Tier5WorkflowCoverage(
+        implemented=True,
+        status=status,
+        discovered_entrypoints=total_eps,
+        mapped_workflows=mapped,
+        unmapped_entrypoints=unmapped,
+        dynamic_or_uncertain_routes=dyn_routes,
+        mapping_ratio=ratio,
+        denominator_uncertain=denom_uncertain,
+        incomplete_reasons=tuple(reasons),
+        reason="Static FastAPI workflow discovery completed (invariants deferred to Mission 05+)",
+    )

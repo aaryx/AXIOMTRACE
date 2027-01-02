@@ -100,12 +100,15 @@ def test_commerce_fastapi_cross_file_paths_determinism_and_ground_truth() -> Non
         r1.program_graph, refund_node.node_id, capture_node.node_id, max_depth=8
     )
 
-    # Coverage tiers accurate and Tier 5 honestly NOT_IMPLEMENTED
+    # Coverage tiers accurate and live Tier 5 FastAPI workflows mapped on commerce_fastapi
     assert r1.tier1_coverage.status == CoverageStatus.COMPLETE_COVERAGE
     assert r1.tier2_coverage.status == CoverageStatus.COMPLETE_COVERAGE
     assert r1.tier3_coverage.status == CoverageStatus.COMPLETE_COVERAGE
     assert r1.tier4_coverage.status == CoverageStatus.COMPLETE_COVERAGE
-    assert r1.tier5_coverage.status == CoverageStatus.NOT_IMPLEMENTED
+    assert r1.tier5_coverage.implemented is True
+    assert r1.tier5_coverage.status == CoverageStatus.COMPLETE_COVERAGE
+    assert r1.tier5_coverage.discovered_entrypoints >= 2
+    assert r1.workflow_result is not None
     assert (
         r1.program_graph.metadata.edge_certainty_counts.get(
             EdgeCertainty.EXTERNAL_DEPENDENCY.value, 0

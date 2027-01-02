@@ -85,9 +85,9 @@ def test_tier3_tier4_denominators_keep_ambiguous_dynamic_and_unresolved(tmp_path
     assert t4.resolved_edge_ratio is not None
     assert 0.0 < t4.resolved_edge_ratio < 1.0
 
-    # Tier 5: workflow discovery not implemented in Mission 03 -> explicit NOT_IMPLEMENTED
-    assert t5.implemented is False
-    assert t5.status == CoverageStatus.NOT_IMPLEMENTED
+    # Tier 5: implemented in Mission 04; plain non-FastAPI repo reports EMPTY_DENOMINATOR
+    assert t5.implemented is True
+    assert t5.status == CoverageStatus.EMPTY_DENOMINATOR
 
 
 @pytest.mark.unit
