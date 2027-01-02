@@ -24,6 +24,7 @@ from axiomtrace.core.diagnostics import (
 )
 from axiomtrace.ir.nodes import IRDocument, IRModule, IRNode, IRNodeKind
 from axiomtrace.ir.source_span import SourceSpan
+from axiomtrace.parsing.diagnostics import ParseStatus
 from axiomtrace.symbols.models import (
     EvidenceProvenance,
     ModuleSymbolTable,
@@ -72,10 +73,44 @@ def _find_header_colon_offset(source_bytes: bytes | None, start: int, end: int) 
     return None
 
 
+_MAX_FINALLY_UNWIND_DEPTH = 6
+
+
 @dataclass
 class _LoopFrame:
     continue_block_id: str
     break_block_id: str
+
+
+@dataclass
+class _LazyExcTarget:
+    """Deferred exception landing block materialized only when targeted."""
+
+    builder: _CFGBuilder
+    label: str
+    anchor_node: IRNode
+    _block_id: str | None = None
+
+    def get_target_id(self) -> str:
+        if self._block_id is None:
+            self._block_id = self.builder.add_block(
+                CFGBlockKind.MERGE,
+                self.label,
+                span=self.anchor_node.span,
+                ir_node=self.anchor_node,
+            )
+        return self._block_id
+
+    @property
+    def materialized_id(self) -> str | None:
+        return self._block_id
+
+
+@dataclass(frozen=True)
+class _FinallyFrame:
+    finally_stmts: tuple[IRNode, ...]
+    anchor_node: IRNode
+    loop_depth: int
 
 
 @dataclass
@@ -91,9 +126,20 @@ class _CFGBuilder:
     unsupported: list[str] = field(default_factory=list)
     diagnostics: list[Diagnostic] = field(default_factory=list)
     loop_stack: list[_LoopFrame] = field(default_factory=list)
+    exc_targets: list[str | _LazyExcTarget] = field(default_factory=list)
+    finally_stack: list[_FinallyFrame] = field(default_factory=list)
+    _in_try_body_depth: int = 0
     _seq: int = 0
     entry_block_id: str = ""
     exit_block_id: str = ""
+
+    def _current_exc_target_id(self) -> str:
+        if not self.exc_targets:
+            return self.exit_block_id
+        top = self.exc_targets[-1]
+        if isinstance(top, _LazyExcTarget):
+            return top.get_target_id()
+        return top
 
     def _next_ord(self) -> int:
         self._seq += 1
@@ -367,8 +413,236 @@ class _CFGBuilder:
             ir_node=pending[0],
         )
         self._connect_all(incoming, bid, pending[0])
+        if self._in_try_body_depth > 0 and self.exc_targets:
+            self.add_edge(
+                CFGEdgeKind.EXCEPTION,
+                bid,
+                self._current_exc_target_id(),
+                "may_raise",
+                pending[0],
+            )
         pending.clear()
         return [(bid, CFGEdgeKind.NORMAL, "")]
+
+    def _split_except_clause(self, exc_node: IRNode) -> tuple[tuple[str, ...], list[IRNode]]:
+        """Extract bound exception variable names and body statements for an except_clause."""
+        colon_pos = _find_header_colon_offset(
+            self.source_bytes, exc_node.span.start_byte, exc_node.span.end_byte
+        )
+        header_nodes: list[IRNode] = []
+        body_nodes: list[IRNode] = []
+        children = [self.by_id[cid] for cid in exc_node.child_ids if cid in self.by_id]
+        for idx, ch in enumerate(children):
+            if colon_pos is not None:
+                if ch.span.start_byte > colon_pos:
+                    body_nodes.append(ch)
+                else:
+                    header_nodes.append(ch)
+            else:
+                if idx == 0 and (
+                    ch.cst_type == "as_pattern"
+                    or ch.kind in {IRNodeKind.NAME_REF, IRNodeKind.ATTRIBUTE, IRNodeKind.COLLECTION}
+                ):
+                    header_nodes.append(ch)
+                else:
+                    body_nodes.append(ch)
+
+        bound_names: list[str] = []
+        for hn in header_nodes:
+            if hn.cst_type == "as_pattern" and hn.child_ids:
+                # In `except E as err:`, the last child of as_pattern is `err`
+                last = self.by_id.get(hn.child_ids[-1])
+                if last is not None and last.symbol_name:
+                    bound_names.append(last.symbol_name)
+        return tuple(bound_names), body_nodes
+
+    def _is_catch_all_except(self, exc_node: IRNode) -> bool:
+        """Return True conservatively only for bare `except:` clauses."""
+        colon_pos = _find_header_colon_offset(
+            self.source_bytes, exc_node.span.start_byte, exc_node.span.end_byte
+        )
+        if colon_pos is None:
+            return not any(
+                (ch := self.by_id.get(cid)) is not None
+                and (
+                    ch.cst_type == "as_pattern"
+                    or ch.kind in {IRNodeKind.NAME_REF, IRNodeKind.ATTRIBUTE, IRNodeKind.COLLECTION}
+                )
+                for cid in exc_node.child_ids
+            )
+        return not any(
+            (ch := self.by_id.get(cid)) is not None and ch.span.start_byte < colon_pos
+            for cid in exc_node.child_ids
+        )
+
+    def _unwind_finally_for_abrupt(
+        self,
+        abrupt_bid: str,
+        edge_kind: CFGEdgeKind,
+        label: str,
+        ir_node: IRNode,
+        min_loop_depth: int,
+        final_target_id: str,
+        final_label: str,
+    ) -> None:
+        """Route abrupt return/break/continue/raise through enclosing finally blocks first."""
+        frames = [
+            (idx, frm)
+            for idx, frm in enumerate(self.finally_stack)
+            if frm.loop_depth >= min_loop_depth
+        ]
+        if not frames:
+            self.add_edge(edge_kind, abrupt_bid, final_target_id, final_label, ir_node)
+            return
+
+        if len(frames) > _MAX_FINALLY_UNWIND_DEPTH:
+            self.unsupported.append(f"finally_unwind_depth_exceeded:{ir_node.node_id}")
+            self.add_edge(CFGEdgeKind.UNKNOWN, abrupt_bid, final_target_id, "depth_bound", ir_node)
+            return
+
+        cur: list[tuple[str, CFGEdgeKind, str]] = [(abrupt_bid, edge_kind, label)]
+        saved_fin = list(self.finally_stack)
+        try:
+            for stack_idx, frm in reversed(frames):
+                self.finally_stack = saved_fin[:stack_idx]
+                cur = self.lower_stmts(list(frm.finally_stmts), cur)
+        finally:
+            self.finally_stack = saved_fin
+
+        for src_id, _ek, _lbl in cur:
+            self.add_edge(edge_kind, src_id, final_target_id, final_label, ir_node)
+
+    def lower_try(
+        self,
+        node: IRNode,
+        incoming: list[tuple[str, CFGEdgeKind, str]],
+    ) -> list[tuple[str, CFGEdgeKind, str]]:
+        children = [self.by_id[cid] for cid in node.child_ids if cid in self.by_id]
+        try_stmts: list[IRNode] = []
+        except_clauses: list[IRNode] = []
+        else_stmts: list[IRNode] = []
+        finally_stmts: list[IRNode] = []
+
+        for ch in children:
+            if ch.cst_type == "except_clause":
+                except_clauses.append(ch)
+            elif ch.cst_type == "else_clause":
+                else_stmts.extend(self.by_id[scid] for scid in ch.child_ids if scid in self.by_id)
+            elif ch.cst_type == "finally_clause":
+                finally_stmts.extend(
+                    self.by_id[scid] for scid in ch.child_ids if scid in self.by_id
+                )
+            else:
+                try_stmts.append(ch)
+
+        outer_exc_ref = self.exc_targets[-1] if self.exc_targets else self.exit_block_id
+        fin_exc_target = _LazyExcTarget(self, "finally_exc_entry", node) if finally_stmts else None
+        post_try_exc_ref: str | _LazyExcTarget = (
+            fin_exc_target if fin_exc_target is not None else outer_exc_ref
+        )
+
+        exc_dispatch_id: str | None = None
+        if except_clauses:
+            exc_dispatch_id = self.add_block(
+                CFGBlockKind.MERGE,
+                "except_dispatch",
+                span=node.span,
+                ir_node=node,
+            )
+
+        if finally_stmts:
+            self.finally_stack.append(
+                _FinallyFrame(
+                    finally_stmts=tuple(finally_stmts),
+                    anchor_node=node,
+                    loop_depth=len(self.loop_stack),
+                )
+            )
+
+        # Lower try body under inner except dispatch (or post_try_exc_ref if try/finally only)
+        try_exc_ref: str | _LazyExcTarget = (
+            exc_dispatch_id if exc_dispatch_id is not None else post_try_exc_ref
+        )
+        self.exc_targets.append(try_exc_ref)
+        self._in_try_body_depth += 1
+        try:
+            try_normal_out = self.lower_stmts(try_stmts, incoming)
+        finally:
+            self._in_try_body_depth -= 1
+            self.exc_targets.pop()
+
+        # Lower else + except handlers with outer/finally exception target
+        self.exc_targets.append(post_try_exc_ref)
+        try:
+            normal_after_try_or_else = (
+                self.lower_stmts(else_stmts, try_normal_out)
+                if else_stmts and try_normal_out
+                else try_normal_out
+            )
+
+            except_normal_outs: list[tuple[str, CFGEdgeKind, str]] = []
+            has_bare_except = False
+            if exc_dispatch_id is not None:
+                for exc_node in except_clauses:
+                    if self._is_catch_all_except(exc_node):
+                        has_bare_except = True
+                    bound_names, exc_body = self._split_except_clause(exc_node)
+                    hdr_stmt = CFGStatement(
+                        statement_id=_stable_id("cfgst", self.cfg_id, exc_node.node_id),
+                        ir_node_id=exc_node.node_id,
+                        kind=exc_node.kind,
+                        cst_type=exc_node.cst_type,
+                        span=exc_node.span,
+                        defined_names=bound_names,
+                    )
+                    handler_bid = self.add_block(
+                        CFGBlockKind.BASIC_BLOCK,
+                        "except_handler",
+                        span=exc_node.span,
+                        statements=(hdr_stmt,),
+                        ir_node=exc_node,
+                    )
+                    self.add_edge(
+                        CFGEdgeKind.EXCEPTION, exc_dispatch_id, handler_bid, "catch", exc_node
+                    )
+                    h_out = self.lower_stmts(exc_body, [(handler_bid, CFGEdgeKind.NORMAL, "enter")])
+                    except_normal_outs.extend(h_out)
+
+                if not has_bare_except:
+                    escape_id = (
+                        post_try_exc_ref.get_target_id()
+                        if isinstance(post_try_exc_ref, _LazyExcTarget)
+                        else post_try_exc_ref
+                    )
+                    self.add_edge(
+                        CFGEdgeKind.EXCEPTION,
+                        exc_dispatch_id,
+                        escape_id,
+                        "unmatched_exception",
+                        node,
+                    )
+        finally:
+            self.exc_targets.pop()
+
+        if finally_stmts:
+            self.finally_stack.pop()
+            if fin_exc_target is not None and fin_exc_target.materialized_id is not None:
+                fin_exc_out = self.lower_stmts(
+                    finally_stmts,
+                    [(fin_exc_target.materialized_id, CFGEdgeKind.EXCEPTION, "finally_unwind")],
+                )
+                outer_id = (
+                    outer_exc_ref.get_target_id()
+                    if isinstance(outer_exc_ref, _LazyExcTarget)
+                    else outer_exc_ref
+                )
+                for src_id, _ek, _lbl in fin_exc_out:
+                    self.add_edge(CFGEdgeKind.EXCEPTION, src_id, outer_id, "rethrow", node)
+
+        all_normal = [*normal_after_try_or_else, *except_normal_outs]
+        if finally_stmts and all_normal:
+            return self.lower_stmts(finally_stmts, all_normal)
+        return all_normal
 
     def lower_if(
         self,
@@ -541,6 +815,9 @@ class _CFGBuilder:
             elif st.kind == IRNodeKind.LOOP and st.cst_type == "for_statement":
                 cur = self._flush_basic_block(pending, cur, "block")
                 cur = self.lower_for(st, cur)
+            elif st.kind == IRNodeKind.TRY_EXCEPT and st.cst_type == "try_statement":
+                cur = self._flush_basic_block(pending, cur, "block")
+                cur = self.lower_try(st, cur)
             elif st.kind == IRNodeKind.RETURN:
                 cur = self._flush_basic_block(pending, cur, "block")
                 ret_bid = self.add_block(
@@ -551,7 +828,15 @@ class _CFGBuilder:
                     ir_node=st,
                 )
                 self._connect_all(cur, ret_bid, st)
-                self.add_edge(CFGEdgeKind.RETURN, ret_bid, self.exit_block_id, "return", st)
+                self._unwind_finally_for_abrupt(
+                    ret_bid,
+                    CFGEdgeKind.RETURN,
+                    "return",
+                    st,
+                    min_loop_depth=0,
+                    final_target_id=self.exit_block_id,
+                    final_label="return",
+                )
                 cur = []
             elif st.kind == IRNodeKind.RAISE:
                 cur = self._flush_basic_block(pending, cur, "block")
@@ -563,7 +848,9 @@ class _CFGBuilder:
                     ir_node=st,
                 )
                 self._connect_all(cur, raise_bid, st)
-                self.add_edge(CFGEdgeKind.EXCEPTION, raise_bid, self.exit_block_id, "uncaught", st)
+                exc_tgt = self._current_exc_target_id()
+                exc_lbl = "raise_to_handler" if self.exc_targets else "uncaught"
+                self.add_edge(CFGEdgeKind.EXCEPTION, raise_bid, exc_tgt, exc_lbl, st)
                 cur = []
             elif st.kind == IRNodeKind.LOOP and st.cst_type == "break_statement":
                 cur = self._flush_basic_block(pending, cur, "block")
@@ -576,8 +863,14 @@ class _CFGBuilder:
                 )
                 self._connect_all(cur, brk_bid, st)
                 if self.loop_stack:
-                    self.add_edge(
-                        CFGEdgeKind.BREAK, brk_bid, self.loop_stack[-1].break_block_id, "break", st
+                    self._unwind_finally_for_abrupt(
+                        brk_bid,
+                        CFGEdgeKind.BREAK,
+                        "break",
+                        st,
+                        min_loop_depth=len(self.loop_stack),
+                        final_target_id=self.loop_stack[-1].break_block_id,
+                        final_label="break",
                     )
                 else:
                     self.unsupported.append(f"break_outside_loop:{st.node_id}")
@@ -596,12 +889,14 @@ class _CFGBuilder:
                 )
                 self._connect_all(cur, cont_bid, st)
                 if self.loop_stack:
-                    self.add_edge(
-                        CFGEdgeKind.CONTINUE,
+                    self._unwind_finally_for_abrupt(
                         cont_bid,
-                        self.loop_stack[-1].continue_block_id,
+                        CFGEdgeKind.CONTINUE,
                         "continue",
                         st,
+                        min_loop_depth=len(self.loop_stack),
+                        final_target_id=self.loop_stack[-1].continue_block_id,
+                        final_label="continue",
                     )
                 else:
                     self.unsupported.append(f"continue_outside_loop:{st.node_id}")
@@ -629,6 +924,14 @@ class _CFGBuilder:
                     ir_node=st,
                 )
                 self._connect_all(cur, ubid, st)
+                if self.exc_targets:
+                    self.add_edge(
+                        CFGEdgeKind.EXCEPTION,
+                        ubid,
+                        self._current_exc_target_id(),
+                        "conservative_exc",
+                        st,
+                    )
                 cur = [(ubid, CFGEdgeKind.UNKNOWN, "conservative_continue")]
                 if len(self.diagnostics) < 256:
                     self.diagnostics.append(
@@ -756,6 +1059,8 @@ def build_module_cfgs(
         builder.entry_block_id = entry_id
         builder.exit_block_id = exit_id
 
+        if node.kind == IRNodeKind.ASYNC_FUNCTION:
+            builder.unsupported.append("async_coroutine_suspension_unmodeled")
         body = _body_stmts_for_callable(node, by_id, source_bytes)
         tail_exits = builder.lower_stmts(body, [(entry_id, CFGEdgeKind.NORMAL, "enter")])
         builder._connect_all(tail_exits, exit_id, node)
@@ -763,7 +1068,7 @@ def build_module_cfgs(
         final_blocks = builder.finalize_reachability()
         if ir_module.completeness == "INCOMPLETE":
             comp = "INCOMPLETE"
-        elif ir_module.completeness == "PARTIAL" or builder.unsupported:
+        elif ir_module.parse_status != ParseStatus.PARSED_FULL.value or builder.unsupported:
             comp = "PARTIAL"
         else:
             comp = "COMPLETE"
