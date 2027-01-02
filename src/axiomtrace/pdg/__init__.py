@@ -11,6 +11,14 @@ from axiomtrace.pdg.models import (
     ProgramDependenceGraph,
 )
 from axiomtrace.pdg.serialization import compute_pdg_hash, pdg_from_json, pdg_to_json
+from axiomtrace.pdg.slicing import (
+    ProgramSlice,
+    SliceDirection,
+    SliceLimits,
+    SliceSourceLocation,
+    SlicingCriterion,
+    compute_program_slice,
+)
 from axiomtrace.pdg.validation import validate_pdg
 
 __all__ = [
@@ -21,9 +29,15 @@ __all__ = [
     "PDGNodeKind",
     "ProcedureDominanceSummary",
     "ProgramDependenceGraph",
+    "ProgramSlice",
+    "SliceDirection",
+    "SliceLimits",
+    "SliceSourceLocation",
+    "SlicingCriterion",
     "build_repository_pdg",
     "compute_dominance_and_control_deps",
     "compute_pdg_hash",
+    "compute_program_slice",
     "pdg_from_json",
     "pdg_to_json",
     "validate_pdg",
